@@ -182,7 +182,7 @@ public:
     QString nameFilter() const;
 
     void setMimeTypeFilters(const QStringList &filters);
-    // Raye: see KFileItemModelFilter::setFileTypeFilter().
+    // Slate: see KFileItemModelFilter::setFileTypeFilter().
     void setFileTypeFilter(const QStringList &globs, const QStringList &mimeTypes);
     QStringList mimeTypeFilters() const;
 
@@ -291,8 +291,8 @@ protected:
     void onSortOrderChanged(Qt::SortOrder current, Qt::SortOrder previous) override;
 
 private Q_SLOTS:
-    // Raye: [Raye] ShowExtensions changed.
-    void rayeSetShowExtensions(bool show);
+    // Slate: [Slate] ShowExtensions changed.
+    void slateSetShowExtensions(bool show);
     /**
      * Resorts all items dependent on the set sortRole(), sortOrder()
      * and foldersFirst() settings.
@@ -580,8 +580,8 @@ private:
     // and done step after step in slotCompleted().
     QSet<QUrl> m_urlsToExpand;
 
-    // Raye: whether known extensions are shown ([Raye] ShowExtensions).
-    bool m_rayeShowExtensions = false;
+    // Slate: whether known extensions are shown ([Slate] ShowExtensions).
+    bool m_slateShowExtensions = false;
 
     friend class KFileItemModelRolesUpdater; // Accesses emitSortProgress() method
     friend class KFileItemModelTest; // For unit testing

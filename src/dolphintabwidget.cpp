@@ -6,8 +6,8 @@
 
 #include "dolphintabwidget.h"
 
-#include "raye/locations/locationnames.h"
-#include "raye/pages/host.h"
+#include "slate/locations/locationnames.h"
+#include "slate/pages/host.h"
 
 #include "dolphin_generalsettings.h"
 #include "dolphintabbar.h"
@@ -47,7 +47,7 @@ DolphinTabWidget::DolphinTabWidget(DolphinNavigatorsWidgetAction *navigatorsWidg
     setDocumentMode(true);
     setElideMode(Qt::ElideRight);
     setUsesScrollButtons(true);
-    // Raye: the tabs live in the title row, always shown.
+    // Slate: the tabs live in the title row, always shown.
     setTabBarAutoHide(false);
     if (auto *stack = findChild<QStackedWidget *>()) {
         stack->installEventFilter(this);
@@ -63,9 +63,9 @@ DolphinTabWidget::DolphinTabWidget(DolphinNavigatorsWidgetAction *navigatorsWidg
 
 namespace
 {
-QIcon rayeTabIcon(const QUrl &url)
+QIcon slateTabIcon(const QUrl &url)
 {
-    const QString name = Raye::Locations::LocationNames().iconName(url);
+    const QString name = Slate::Locations::LocationNames().iconName(url);
     if (!name.isEmpty()) {
         return QIcon::fromTheme(name);
     }
@@ -77,7 +77,7 @@ QIcon rayeTabIcon(const QUrl &url)
 
 bool DolphinTabWidget::eventFilter(QObject *watched, QEvent *event)
 {
-    // Raye: once the tab bar has moved to the title row, QTabWidget still
+    // Slate: once the tab bar has moved to the title row, QTabWidget still
     // keeps room for it over the pages; give the pages the whole widget.
     if (tabBar()->parentWidget() != this && (event->type() == QEvent::Move || event->type() == QEvent::Resize)) {
         auto *stack = static_cast<QWidget *>(watched);
@@ -190,8 +190,8 @@ bool DolphinTabWidget::isItemVisibleInAnyView(const QUrl &urlOfItem) const
 
 void DolphinTabWidget::openNewActivatedTab()
 {
-    // Raye: a new tab opens Home, as on Windows, not a copy of this one.
-    openNewActivatedTab(Raye::Pages::PageHost::homeUrl());
+    // Slate: a new tab opens Home, as on Windows, not a copy of this one.
+    openNewActivatedTab(Slate::Pages::PageHost::homeUrl());
 }
 
 void DolphinTabWidget::openNewActivatedTab(const QUrl &primaryUrl, const QUrl &secondaryUrl)
@@ -469,7 +469,7 @@ void DolphinTabWidget::tabUrlChanged(const QUrl &url)
         updateTabName(index);
         tabBar()->setTabToolTip(index, url.toDisplayString(QUrl::PreferLocalFile));
         if (tabBar()->isVisible()) {
-            tabBar()->setTabIcon(index, rayeTabIcon(url));
+            tabBar()->setTabIcon(index, slateTabIcon(url));
         } else {
             // Mark as dirty, actually load once the tab bar actually gets shown
             tabBar()->setTabIcon(index, QIcon());
@@ -521,7 +521,7 @@ void DolphinTabWidget::tabInserted(int index)
         for (int i = 0; i < count(); ++i) {
             const QUrl url = tabPageAt(i)->activeViewContainer()->url();
             if (tabBar()->tabIcon(i).isNull()) {
-                tabBar()->setTabIcon(i, rayeTabIcon(url));
+                tabBar()->setTabIcon(i, slateTabIcon(url));
             }
             if (tabBar()->tabToolTip(i).isEmpty()) {
                 tabBar()->setTabToolTip(index, url.toDisplayString(QUrl::PreferLocalFile));

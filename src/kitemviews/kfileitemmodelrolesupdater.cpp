@@ -6,7 +6,7 @@
 
 #include "kfileitemmodelrolesupdater.h"
 
-#include "typenames/typenames.h" // Raye
+#include "typenames/typenames.h" // Slate
 
 #include "dolphindebug.h"
 #include "kfileitemmodel.h"
@@ -1225,7 +1225,7 @@ void KFileItemModelRolesUpdater::applySortRole(int index)
             item.determineMimeType();
         }
 
-        data.insert("type", Raye::TypeNames::name(item.mimetype(), item.mimeComment())); // Raye: Windows type names
+        data.insert("type", Slate::TypeNames::name(item.mimetype(), item.mimeComment())); // Slate: Windows type names
     } else if (m_model->sortRole() == "size" && item.isLocalFile() && item.isDir()) {
         startDirectorySizeCounting(item, index);
         return;
@@ -1398,7 +1398,7 @@ QHash<QByteArray, QVariant> KFileItemModelRolesUpdater::rolesData(const KFileIte
     }
 
     if (m_roles.contains("type")) {
-        data.insert("type", Raye::TypeNames::name(item.mimetype(), item.mimeComment())); // Raye: Windows type names
+        data.insert("type", Slate::TypeNames::name(item.mimetype(), item.mimeComment())); // Slate: Windows type names
     }
 
     QStringList overlays = item.overlays();

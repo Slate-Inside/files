@@ -7,7 +7,7 @@
 #include "informationpanel.h"
 
 #include "informationpanelcontent.h"
-#include "preview/rightpane.h" // Raye
+#include "preview/rightpane.h" // Slate
 
 #define HAVE_KDIRNOTIFY __has_include(<KDirNotify>)
 #if HAVE_KDIRNOTIFY
@@ -72,7 +72,7 @@ void InformationPanel::setSelection(const KFileItemList &selection)
 
 void InformationPanel::requestDelayedItemInfo(const KFileItem &item)
 {
-    // Raye: like Windows, the panes follow the selection, not the pointer.
+    // Slate: like Windows, the panes follow the selection, not the pointer.
     Q_UNUSED(item)
 }
 
@@ -129,7 +129,7 @@ void InformationPanel::resizeEvent(QResizeEvent *event)
 
 void InformationPanel::contextMenuEvent(QContextMenuEvent *event)
 {
-    // Raye: the Windows panes have no settings menu of their own.
+    // Slate: the Windows panes have no settings menu of their own.
     Panel::contextMenuEvent(event);
 }
 
@@ -211,7 +211,7 @@ void InformationPanel::showItemInfo()
 
     if (m_hoveredItem.isNull() && (m_selection.count() > 1)) {
         // The information for a selection of items should be shown
-        m_raye->showItems(m_selection, KFileItem()); // Raye
+        m_slate->showItems(m_selection, KFileItem()); // Slate
     } else {
         // The information for exactly one item should be shown
         KFileItem item;
@@ -224,7 +224,7 @@ void InformationPanel::showItemInfo()
 
         if (!item.isNull()) {
             m_shownUrl = item.url();
-            m_raye->showItems(KFileItemList{item}, KFileItem()); // Raye
+            m_slate->showItems(KFileItemList{item}, KFileItem()); // Slate
             return;
         }
 
@@ -243,8 +243,8 @@ void InformationPanel::slotFolderStatFinished(KJob *job)
 {
     m_folderStatJob = nullptr;
     const KIO::UDSEntry entry = static_cast<KIO::StatJob *>(job)->statResult();
-    // Raye: nothing selected, the pane describes the folder itself.
-    m_raye->showItems(KFileItemList(), KFileItem(entry, m_shownUrl));
+    // Slate: nothing selected, the pane describes the folder itself.
+    m_slate->showItems(KFileItemList(), KFileItem(entry, m_shownUrl));
 }
 
 void InformationPanel::slotInfoTimeout()
@@ -374,9 +374,9 @@ void InformationPanel::readSettings()
     }
 }
 
-Raye::Preview::RightPane *InformationPanel::rightPane() const
+Slate::Preview::RightPane *InformationPanel::rightPane() const
 {
-    return m_raye;
+    return m_slate;
 }
 
 void InformationPanel::init()
@@ -409,17 +409,17 @@ void InformationPanel::init()
     connect(dirNotify, &OrgKdeKDirNotifyInterface::leftDirectory, this, &InformationPanel::slotLeftDirectory);
 #endif
 
-    // Raye: the Details and Preview panes take the place of Dolphin's
+    // Slate: the Details and Preview panes take the place of Dolphin's
     // information panel content (explorer spec 3.8).
-    m_raye = new Raye::Preview::RightPane(this);
-    connect(m_raye, &Raye::Preview::RightPane::urlActivated, this, &InformationPanel::urlActivated);
-    connect(m_raye, &Raye::Preview::RightPane::modeChanged, this, [this] {
+    m_slate = new Slate::Preview::RightPane(this);
+    connect(m_slate, &Slate::Preview::RightPane::urlActivated, this, &InformationPanel::urlActivated);
+    connect(m_slate, &Slate::Preview::RightPane::modeChanged, this, [this] {
         showItemInfo();
     });
 
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
-    layout->addWidget(m_raye);
+    layout->addWidget(m_slate);
 
     m_initialized = true;
 }

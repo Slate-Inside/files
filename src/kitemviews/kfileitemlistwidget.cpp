@@ -6,7 +6,7 @@
 
 #include "kfileitemlistwidget.h"
 
-#include "typenames/filenames.h" // Raye
+#include "typenames/filenames.h" // Slate
 #include "kfileitemlistview.h"
 #include "kfileitemmodel.h"
 #include "kitemlistview.h"
@@ -34,7 +34,7 @@ QString KFileItemListWidgetInformant::itemText(int index, const KItemListView *v
     Q_ASSERT(qobject_cast<KFileItemModel *>(view->model()));
     KFileItemModel *fileItemModel = static_cast<KFileItemModel *>(view->model());
 
-    // Raye: the name as shown (a known extension may be hidden).
+    // Slate: the name as shown (a known extension may be hidden).
     const QHash<QByteArray, QVariant> values = fileItemModel->data(index);
     return values.value("displayText", fileItemModel->fileItem(index).text()).toString();
 }
@@ -69,9 +69,9 @@ QString KFileItemListWidgetInformant::roleText(const QByteArray &role, const QHa
     };
 
     if (role == "size") {
-        // Raye: Windows' Size column: whole KB for files, nothing for folders.
+        // Slate: Windows' Size column: whole KB for files, nothing for folders.
         if (!values.value("isDir").toBool() && !roleValue.isNull()) {
-            text = Raye::FileNames::sizeColumnText(qint64(roleValue.value<KIO::filesize_t>()));
+            text = Slate::FileNames::sizeColumnText(qint64(roleValue.value<KIO::filesize_t>()));
         }
     } else if (role == "modificationtime" || role == "creationtime" || role == "accesstime") {
         bool ok;
@@ -153,9 +153,9 @@ QFont KFileItemListWidget::customizedFont(const QFont &baseFont) const
 
 int KFileItemListWidget::selectionLength(const QString &text) const
 {
-    // Raye: the part the view shows when extensions are hidden, so rename
+    // Slate: the part the view shows when extensions are hidden, so rename
     // selects exactly what the user reads (explorer spec 3.6).
-    const int length = Raye::FileNames::baseNameLength(text, data().value("isDir").toBool());
+    const int length = Slate::FileNames::baseNameLength(text, data().value("isDir").toBool());
     return numberOfUnicodeCharactersIn(text.left(length));
 }
 

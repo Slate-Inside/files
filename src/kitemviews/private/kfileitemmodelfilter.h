@@ -58,7 +58,7 @@ public:
     bool hasSetFilters() const;
 
     /**
-     * Raye: the file type chosen in an Open or Save dialog. A file is shown
+     * Slate: the file type chosen in an Open or Save dialog. A file is shown
      * when its name matches one of the globs or its type is, or inherits,
      * one of the types. Folders always stay, so one can still browse. Empty
      * lists remove it.
@@ -93,7 +93,7 @@ private:
     QString m_pattern; // Property set by setPattern().
     QStringList m_mimeTypes; // Property set by setMimeTypes()
     QStringList m_excludeMimeTypes; // Property set by setExcludeMimeTypes()
-    QList<QRegularExpression> m_fileTypeGlobs; // Raye: set by setFileTypeFilter()
-    QStringList m_fileTypes; // Raye: set by setFileTypeFilter()
+    QList<QRegularExpression> m_fileTypeGlobs; // Slate: set by setFileTypeFilter()
+    QStringList m_fileTypes; // Slate: set by setFileTypeFilter()
 };
 #endif

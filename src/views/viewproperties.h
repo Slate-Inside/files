@@ -44,12 +44,12 @@ public:
     void setViewMode(DolphinView::Mode mode);
     DolphinView::Mode viewMode() const;
 
-    // Raye: one of Windows' eight view modes (explorer spec 3.6), stored in
+    // Slate: one of Windows' eight view modes (explorer spec 3.6), stored in
     // the same ViewMode key as 100 + the mode, so the layout stays readable.
     // A folder stored with a plain layout gives -1: the view then picks the
     // nearest Windows mode for the icon size of that layout.
-    void setRayeViewMode(int mode);
-    int rayeViewMode() const;
+    void setSlateViewMode(int mode);
+    int slateViewMode() const;
 
     void setPreviewsShown(bool show);
     bool previewsShown() const;

@@ -14,7 +14,7 @@
 #include <QPainterPath>
 #include <QStyleOptionHeader>
 
-#include "ui/tokens.h" // Raye
+#include "ui/tokens.h" // Slate
 
 namespace
 {
@@ -449,22 +449,22 @@ void KItemListHeaderWidget::slotSortOrderChanged(Qt::SortOrder current, Qt::Sort
 
 void KItemListHeaderWidget::paintRole(QPainter *painter, const QByteArray &role, const QRectF &rect, int orderIndex, QWidget *widget) const
 {
-    // Raye: Windows' column header (explorer spec 1.5): no bar, the label in
+    // Slate: Windows' column header (explorer spec 1.5): no bar, the label in
     // Body, a light fill on hover, the sort chevron above the label and a thin
     // divider between columns.
     {
         Q_UNUSED(widget)
-        const Raye::Ui::TokenSet &tokens = Raye::Ui::Tokens::current();
+        const Slate::Ui::TokenSet &tokens = Slate::Ui::Tokens::current();
         painter->save();
         painter->setRenderHint(QPainter::Antialiasing);
         if (m_hoveredIndex == orderIndex || m_pressedRoleIndex == orderIndex) {
             painter->setPen(Qt::NoPen);
-            painter->setBrush(tokens.color(m_pressedRoleIndex == orderIndex ? Raye::Ui::TokenSet::fillSubtlePressed : Raye::Ui::TokenSet::fillSubtleHover));
-            painter->drawRoundedRect(rect.adjusted(1, 2, -1, -2), Raye::Ui::Metrics::radiusControl, Raye::Ui::Metrics::radiusControl);
+            painter->setBrush(tokens.color(m_pressedRoleIndex == orderIndex ? Slate::Ui::TokenSet::fillSubtlePressed : Slate::Ui::TokenSet::fillSubtleHover));
+            painter->drawRoundedRect(rect.adjusted(1, 2, -1, -2), Slate::Ui::Metrics::radiusControl, Slate::Ui::Metrics::radiusControl);
         }
-        const QFont font = Raye::Ui::textFont(Raye::Ui::TextStyle::Body);
+        const QFont font = Slate::Ui::textFont(Slate::Ui::TextStyle::Body);
         painter->setFont(font);
-        painter->setPen(tokens.color(Raye::Ui::TokenSet::textPrimary));
+        painter->setPen(tokens.color(Slate::Ui::TokenSet::textPrimary));
         const QRectF textRect = rect.adjusted(12, 0, -8, 0);
         const QString text = QFontMetricsF(font).elidedText(m_model->roleDescription(role), Qt::ElideRight, textRect.width());
         const bool rightAligned = role == "size";
@@ -483,11 +483,11 @@ void KItemListHeaderWidget::paintRole(QPainter *painter, const QByteArray &role,
                 chevron.lineTo(cx, top + 4);
                 chevron.lineTo(cx + 4, top);
             }
-            painter->setPen(QPen(tokens.color(Raye::Ui::TokenSet::textSecondary), 1.2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            painter->setPen(QPen(tokens.color(Slate::Ui::TokenSet::textSecondary), 1.2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
             painter->setBrush(Qt::NoBrush);
             painter->drawPath(chevron);
         }
-        painter->setPen(QPen(tokens.color(Raye::Ui::TokenSet::strokeDivider), 1));
+        painter->setPen(QPen(tokens.color(Slate::Ui::TokenSet::strokeDivider), 1));
         const qreal x = qRound(rect.right()) - 0.5;
         painter->drawLine(QPointF(x, rect.top() + 8), QPointF(x, rect.bottom() - 8));
         painter->restore();

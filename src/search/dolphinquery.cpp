@@ -12,7 +12,7 @@
 #include <Baloo/Query>
 #endif
 #include "dolphinplacesmodelsingleton.h"
-#include "search/searchoptions.h" // Raye: src/raye/search, the Raye search box
+#include "search/searchoptions.h" // Slate: src/slate/search, the Slate search box
 
 #include <KFileMetaData/TypeInfo>
 #include <KLocalizedString>
@@ -452,8 +452,8 @@ void Search::setTestMode()
     g_testMode = true;
 };
 
-// Raye: see the header.
-QUrl Search::urlForRayeSearch(const Raye::Search::Options &options, const QUrl &folder)
+// Slate: see the header.
+QUrl Search::urlForSlateSearch(const Slate::Search::Options &options, const QUrl &folder)
 {
     if (!folder.isValid() || folder.isEmpty()) {
         return QUrl();
@@ -461,31 +461,31 @@ QUrl Search::urlForRayeSearch(const Raye::Search::Options &options, const QUrl &
     DolphinQuery query(folder, folder);
     query.setSearchTerm(options.trimmedTerm());
     switch (options.kind) {
-    case Raye::Search::Kind::Any:
+    case Slate::Search::Kind::Any:
         query.setFileType(KFileMetaData::Type::Empty);
         break;
-    case Raye::Search::Kind::Folder:
+    case Slate::Search::Kind::Folder:
         query.setFileType(KFileMetaData::Type::Folder);
         break;
-    case Raye::Search::Kind::Document:
+    case Slate::Search::Kind::Document:
         query.setFileType(KFileMetaData::Type::Document);
         break;
-    case Raye::Search::Kind::Picture:
+    case Slate::Search::Kind::Picture:
         query.setFileType(KFileMetaData::Type::Image);
         break;
-    case Raye::Search::Kind::Music:
+    case Slate::Search::Kind::Music:
         query.setFileType(KFileMetaData::Type::Audio);
         break;
-    case Raye::Search::Kind::Video:
+    case Slate::Search::Kind::Video:
         query.setFileType(KFileMetaData::Type::Video);
         break;
-    case Raye::Search::Kind::Archive:
+    case Slate::Search::Kind::Archive:
         query.setFileType(KFileMetaData::Type::Archive);
         break;
     }
     // Baloo knows "modified since"; the last day of a range (Yesterday, Last
     // week...) and the size are checked on the results (acceptsResult()).
-    query.setModifiedSinceDate(Raye::Search::dateBounds(options.date, QDate::currentDate(), QLocale().firstDayOfWeek()).first);
+    query.setModifiedSinceDate(Slate::Search::dateBounds(options.date, QDate::currentDate(), QLocale().firstDayOfWeek()).first);
     query.setMinimumRating(0);
     query.setRequiredTags({});
     query.setSearchLocations(SearchLocations::FromHere);

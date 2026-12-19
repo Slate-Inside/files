@@ -1,22 +1,22 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: raye-files
+Upstream-Name: slate-files
 Source: Dolphin 25.12.3, https://download.kde.org/stable/release-service/25.12.3/src/
 Comment: Files is a fork of KDE's Dolphin, frozen on 25.12.3. See UPSTREAM for
- what was imported and how it was checked, and raye-changes/ for every
- upstream file Raye touched. The full licence texts are in LICENSES/.
+ what was imported and how it was checked, and slate-changes/ for every
+ upstream file Slate touched. The full licence texts are in LICENSES/.
 
 Files: *
 Copyright: 2006-2026 The Dolphin Developers
 License: GPL-2.0-or-later
 
-Files: src/raye/*
-       tests/raye/*
+Files: src/slate/*
+       tests/slate/*
        debian/*
        UPSTREAM
        Messages.sh
        po/CMakeLists.txt
-       po/*/raye-files.po
-       raye-changes/*
+       po/*/slate-files.po
+       slate-changes/*
 Copyright: 2026 techoraye
 License: GPL-2.0-or-later
 

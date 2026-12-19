@@ -1,0 +1,81 @@
+/*
+ * SPDX-FileCopyrightText: 2026 techoraye
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+// The Slate colour table, Night and Day, as the theme writes it into
+// org.slate.ui (theme: tokens/slate-tokens.json, qml/org/slate/ui/Tokens.qml).
+// Names are the QML names. Values are 0xAARRGGBB: a colour with alpha is
+// drawn over the surface below it; "Solid" is the opaque value KDE stores.
+// The accent shades are not here: they follow the user's accent (tokens.cpp).
+//
+// test_ui_tokens compares this table with org.slate.ui whenever that module
+// is installed, so a change in the theme shows up as a failing test here.
+
+// SLATE_TOKEN(name, night, day)
+SLATE_TOKEN(acrylicTaskbar, 0xdb131217, 0xdbf5f4f7)
+SLATE_TOKEN(acrylicTaskbarSolid, 0xff131217, 0xfff5f4f7)
+SLATE_TOKEN(acrylicTint, 0xcc1b1a20, 0xd1fafafb)
+SLATE_TOKEN(acrylicTintSolid, 0xff1a191e, 0xfff9f9fa)
+SLATE_TOKEN(bgBase, 0xff141318, 0xfff5f4f7)
+SLATE_TOKEN(bgCard, 0x0dffffff, 0xd9ffffff)
+SLATE_TOKEN(bgCardSolid, 0xff212026, 0xffffffff)
+SLATE_TOKEN(bgCardHover, 0x14ffffff, 0xfff7f7f9)
+SLATE_TOKEN(bgCardHoverSolid, 0xff28272d, 0xfff7f7f9)
+SLATE_TOKEN(bgLayer, 0x08ffffff, 0x99ffffff)
+SLATE_TOKEN(bgLayerSolid, 0xff1b1a1f, 0xfffbfbfc)
+SLATE_TOKEN(bgQuarternary, 0xff211f26, 0xffffffff)
+SLATE_TOKEN(bgSecondary, 0xff100f13, 0xffeeedf1)
+SLATE_TOKEN(bgSmoke, 0x73000000, 0x4c17151c)
+SLATE_TOKEN(bgSmokeSolid, 0xff0b0a0d, 0xffb2b1b5)
+SLATE_TOKEN(bgTertiary, 0xff1a191f, 0xfffafafb)
+SLATE_TOKEN(bgTooltip, 0xff2a292f, 0xffffffff)
+SLATE_TOKEN(captionClose, 0xffe5334f, 0xffe5334f)
+SLATE_TOKEN(captionClosePressed, 0xffc22a44, 0xffc22a44)
+SLATE_TOKEN(edgeLit, 0x1fffffff, 0x1fffffff)
+SLATE_TOKEN(edgeLitSolid, 0xff302f34, 0xfff6f5f8)
+SLATE_TOKEN(fillControl, 0x12ffffff, 0xd9ffffff)
+SLATE_TOKEN(fillControlSolid, 0xff26252b, 0xfffdfdfd)
+SLATE_TOKEN(fillControlDisabled, 0xff1c1b20, 0xfff2f1f4)
+SLATE_TOKEN(fillControlHover, 0x1affffff, 0xfff7f7f9)
+SLATE_TOKEN(fillControlHoverSolid, 0xff2c2b31, 0xfff7f7f9)
+SLATE_TOKEN(fillControlPressed, 0x0affffff, 0xfff2f1f4)
+SLATE_TOKEN(fillControlPressedSolid, 0xff201f25, 0xfff2f1f4)
+SLATE_TOKEN(fillInputActive, 0xff100f13, 0xffffffff)
+SLATE_TOKEN(fillSubtleHover, 0x0fffffff, 0x0a17151c)
+SLATE_TOKEN(fillSubtleHoverSolid, 0xff222126, 0xffecebee)
+SLATE_TOKEN(fillSubtlePressed, 0x0affffff, 0x0617151c)
+SLATE_TOKEN(fillSubtlePressedSolid, 0xff1d1c21, 0xffefeef2)
+SLATE_TOKEN(fillSubtleSelectedSolid, 0xff29282d, 0xffe8e7ea)
+SLATE_TOKEN(focusInner, 0xb2000000, 0xb2ffffff)
+SLATE_TOKEN(focusInnerSolid, 0xff060607, 0xfffcfcfd)
+SLATE_TOKEN(focusOuter, 0xfff1f0f4, 0xff17151c)
+SLATE_TOKEN(glow, 0x387b3cff, 0x247b3cff)
+SLATE_TOKEN(glowSolid, 0xff2b1c4b, 0xffe4daf8)
+SLATE_TOKEN(linkVisited, 0xffd3a6ff, 0xff8a35c8)
+SLATE_TOKEN(selectionInactive, 0xfff0eaff, 0xfff0eaff)
+SLATE_TOKEN(selectionNegative, 0xffffe8ec, 0xffffe8ec)
+SLATE_TOKEN(selectionNeutral, 0xffffebc0, 0xffffebc0)
+SLATE_TOKEN(selectionPositive, 0xffcff6e0, 0xffcff6e0)
+SLATE_TOKEN(selectionVisited, 0xfff2eaff, 0xfff2eaff)
+SLATE_TOKEN(shadow, 0xff000000, 0xff17151c)
+SLATE_TOKEN(statusCaution, 0xffffc857, 0xff945e00)
+SLATE_TOKEN(statusCritical, 0xffff6b85, 0xffc4264b)
+SLATE_TOKEN(statusInfo, 0xff8fb8ff, 0xff2f5fc9)
+SLATE_TOKEN(statusSuccess, 0xff5fe0a1, 0xff0e7a47)
+SLATE_TOKEN(strokeCard, 0x33000000, 0x1217151c)
+SLATE_TOKEN(strokeCardSolid, 0xff100f13, 0xffe5e4e8)
+SLATE_TOKEN(strokeControl, 0x12ffffff, 0x1417151c)
+SLATE_TOKEN(strokeControlSolid, 0xff2a292f, 0xffe1e0e4)
+SLATE_TOKEN(strokeControlBottom, 0x0affffff, 0x2917151c)
+SLATE_TOKEN(strokeControlBottomSolid, 0xff1d1c21, 0xffcfcdd4)
+SLATE_TOKEN(strokeDivider, 0x14ffffff, 0x1417151c)
+SLATE_TOKEN(strokeDividerSolid, 0xff27262a, 0xffe3e2e5)
+SLATE_TOKEN(strokeStrong, 0xff8b8893, 0xff85828d)
+SLATE_TOKEN(strokeSurface, 0x17ffffff, 0x1a17151c)
+SLATE_TOKEN(strokeSurfaceSolid, 0xff29282d, 0xffdfdee1)
+SLATE_TOKEN(textDisabled, 0xff5d5b64, 0xffaaa8b0)
+SLATE_TOKEN(textPrimary, 0xfff1f0f4, 0xff17151c)
+SLATE_TOKEN(textSecondary, 0xffb5b3bc, 0xff54525b)
+SLATE_TOKEN(textTertiary, 0xff97949f, 0xff6c6975)

@@ -28,7 +28,7 @@ namespace Admin
 class Bar;
 }
 class FilterBar;
-namespace Raye::Pages
+namespace Slate::Pages
 {
 class PageHost;
 }
@@ -77,9 +77,9 @@ public:
      */
     QUrl url() const;
 
-    // Raye: true while the tab shows a page (raye:home...) instead of a folder.
+    // Slate: true while the tab shows a page (slate:home...) instead of a folder.
     bool isShowingPage() const;
-    Raye::Pages::PageHost *pageHost() const;
+    Slate::Pages::PageHost *pageHost() const;
     KFileItem rootItem() const;
 
     /**
@@ -443,8 +443,8 @@ private Q_SLOTS:
     void slotOpenUrlFinished(KJob *job);
 
 private:
-    void rayeShowPage(const QUrl &url);
-    void rayeHidePage();
+    void slateShowPage(const QUrl &url);
+    void slateHidePage();
 
 private:
     /**
@@ -516,7 +516,7 @@ private:
     SelectionMode::TopBar *m_selectionModeTopBar;
 
     DolphinView *m_view;
-    Raye::Pages::PageHost *m_pageHost = nullptr;
+    Slate::Pages::PageHost *m_pageHost = nullptr;
 
     FilterBar *m_filterBar;
 

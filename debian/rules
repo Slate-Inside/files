@@ -13,15 +13,15 @@ export CTEST_NO_TESTS_ACTION = error
 %:
 	dh $@
 
-# BUILD_TESTING stays on: the Raye tests run at build time (see below).
-# The KDE handbook is not built: Raye has its own handbook, and the KDE one
+# BUILD_TESTING stays on: the Slate tests run at build time (see below).
+# The KDE handbook is not built: Slate has its own handbook, and the KDE one
 # would clash with dolphin-doc.
 override_dh_auto_configure:
 	dh_auto_configure -Skf6 -- \
 		-DBUILD_TESTING=ON \
 		-DCMAKE_DISABLE_FIND_PACKAGE_KF6DocTools=ON
 
-# One binary package, but still a staging tree: raye-files.install decides
+# One binary package, but still a staging tree: slate-files.install decides
 # what ships, and dh_missing says what the build made and nobody claimed.
 override_dh_auto_install:
 	dh_auto_install --destdir=debian/tmp
@@ -31,17 +31,17 @@ override_dh_auto_install:
 	rm -f debian/tmp/usr/share/dbus-1/interfaces/org.freedesktop.FileManager1.xml
 
 # Some roots only exist once a later work package lands: the QML module
-# org.raye.files, settings under /etc/xdg, udev rules, a portal backend,
-# notification files, the root .hidden list. A line in raye-files.install
+# org.slate.files, settings under /etc/xdg, udev rules, a portal backend,
+# notification files, the root .hidden list. A line in slate-files.install
 # would stop the build until then (dh_install fails on a pattern that
 # matches nothing), so they are picked up here when they are there, in the
 # same dh_install run as the install file.
-RAYE_OPTIONAL = \
-	usr/lib/*/qt6/qml/org/raye \
+SLATE_OPTIONAL = \
+	usr/lib/*/qt6/qml/org/slate \
 	etc/xdg \
 	.hidden \
 	usr/lib/udev \
-	usr/lib/raye \
+	usr/lib/slate \
 	usr/lib/environment.d \
 	usr/libexec \
 	usr/share/knotifications6 \
@@ -50,7 +50,7 @@ RAYE_OPTIONAL = \
 
 override_dh_install:
 	cd debian/tmp && extra=; \
-	for p in $(RAYE_OPTIONAL); do \
+	for p in $(SLATE_OPTIONAL); do \
 		if [ -e "$$p" ]; then extra="$$extra $$p"; fi; \
 	done; \
 	cd ../.. && dh_install --autodest $$extra
@@ -60,8 +60,8 @@ override_dh_install:
 override_dh_missing:
 	dh_missing --fail-missing
 
-# Only the Raye tests. Dolphin's own tests want a session bus and a display.
-# RAYE_TESTS_STRICT: a test that would skip for a missing tool or locale
+# Only the Slate tests. Dolphin's own tests want a session bus and a display.
+# SLATE_TESTS_STRICT: a test that would skip for a missing tool or locale
 # fails instead, so a package build always checks what it says it checks.
 override_dh_auto_test:
-	RAYE_TESTS_STRICT=1 dh_auto_test -- ARGS+="-L raye --output-on-failure"
+	SLATE_TESTS_STRICT=1 dh_auto_test -- ARGS+="-L slate --output-on-failure"

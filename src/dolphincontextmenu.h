@@ -14,7 +14,7 @@
 #include <QMenu>
 #include <QUrl>
 
-// Raye: the compact Windows menu, with Dolphin's menu as "Show more options".
+// Slate: the compact Windows menu, with Dolphin's menu as "Show more options".
 #include "menu/compactmenu.h"
 
 class QAction;
@@ -34,12 +34,12 @@ class DolphinRemoveAction;
  * - 'Actions':   Contains all actions which can be applied to the
  *                given item.
  */
-class DolphinContextMenu : public Raye::Menu::CompactMenu
+class DolphinContextMenu : public Slate::Menu::CompactMenu
 {
     Q_OBJECT
 
 public:
-    // Raye: Compact is the Windows menu (icon row, short list, "Show more
+    // Slate: Compact is the Windows menu (icon row, short list, "Show more
     // options" last). Full is Dolphin's long menu, restyled: it opens from
     // "Show more options", and at once with Shift+right click or Shift+F10.
     enum class Style {
@@ -72,14 +72,14 @@ protected:
     bool eventFilter(QObject *object, QEvent *event) override;
 
 private:
-    // Raye: the compact menu, and what its items do.
+    // Slate: the compact menu, and what its items do.
     void addCompactActions();
-    Raye::Menu::Selection rayeSelection();
-    QAction *rayeWindowAction(const QString &id);
-    void rayeTrigger(const QString &id);
-    QMenu *rayeSubmenu(const QString &id, QMenu *parent);
-    bool rayeAvailable(const QString &id);
-    QString rayeText(const QString &id);
+    Slate::Menu::Selection slateSelection();
+    QAction *slateWindowAction(const QString &id);
+    void slateTrigger(const QString &id);
+    QMenu *slateSubmenu(const QString &id, QMenu *parent);
+    bool slateAvailable(const QString &id);
+    QString slateText(const QString &id);
     QList<QUrl> selectedUrls() const;
     void openSelection();
     void openFullMenu();
@@ -158,7 +158,7 @@ private:
     DolphinRemoveAction *m_removeAction; // Action that represents either 'Move To Trash' or 'Delete'
     KFileItemActions *m_fileItemActions;
 
-    // Raye
+    // Slate
     bool m_full = false;
 };
 

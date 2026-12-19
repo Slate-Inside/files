@@ -39,12 +39,12 @@ QList<QUrl> Dolphin::validateUris(const QStringList &uriList)
 
 QUrl Dolphin::homeUrl()
 {
-    // Raye: a new window opens Home or This PC, like File Explorer
-    // ([Raye] StartPage); anything else keeps Dolphin's home folder setting.
-    const KConfigGroup raye(KSharedConfig::openConfig(QStringLiteral("dolphinrc")), QStringLiteral("Raye"));
-    const QString page = raye.readEntry("StartPage", QStringLiteral("home"));
+    // Slate: a new window opens Home or This PC, like File Explorer
+    // ([Slate] StartPage); anything else keeps Dolphin's home folder setting.
+    const KConfigGroup slate(KSharedConfig::openConfig(QStringLiteral("dolphinrc")), QStringLiteral("Slate"));
+    const QString page = slate.readEntry("StartPage", QStringLiteral("home"));
     if (page == QLatin1String("home") || page == QLatin1String("thispc")) {
-        return QUrl(QStringLiteral("raye:") + page);
+        return QUrl(QStringLiteral("slate:") + page);
     }
     return QUrl::fromUserInput(GeneralSettings::homeUrl(), QString(), QUrl::AssumeLocalFile);
 }

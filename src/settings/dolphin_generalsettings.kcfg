@@ -72,7 +72,7 @@
         </entry>
         <entry name="BrowseThroughArchives" type="Bool">
             <label>Browse through archives</label>
-            <!-- Raye: an archive opens like a folder, as in Windows -->
+            <!-- Slate: an archive opens like a folder, as in Windows -->
             <default>true</default>
         </entry>
         <entry name="ConfirmClosingMultipleTabs" type="Bool">

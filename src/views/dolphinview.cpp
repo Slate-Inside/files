@@ -15,7 +15,7 @@
 #include "dolphinitemlistview.h"
 #include "dolphinnewfilemenuobserver.h"
 #include "draganddrophelper.h"
-#include "raye/jobs/adminaccess.h"
+#include "slate/jobs/adminaccess.h"
 #ifndef QT_NO_ACCESSIBILITY
 #include "kitemviews/accessibility/kitemlistviewaccessible.h"
 #endif
@@ -30,10 +30,10 @@
 #include "settings/viewmodes/viewmodesettings.h"
 #include "versioncontrol/versioncontrolobserver.h"
 #include "viewproperties.h"
-#include "ui/tokens.h" // Raye
-#include "viewdefaults/viewdefaults.h" // Raye
-#include "ui/showcase.h" // Raye: render harness
-#include "preview/previewpane.h" // Raye
+#include "ui/tokens.h" // Slate
+#include "viewdefaults/viewdefaults.h" // Slate
+#include "ui/showcase.h" // Slate: render harness
+#include "preview/previewpane.h" // Slate
 #include <QBuffer>
 #include <QPainter>
 #include <QTemporaryDir>
@@ -137,13 +137,13 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent)
     m_view->setVisibleRoles({"text"});
     applyModeToView();
 
-    // Raye: Compact view and item check boxes follow [Raye] at once.
-    connect(Raye::ViewDefaults::Settings::instance(), &Raye::ViewDefaults::Settings::compactChanged, this, &DolphinView::applyRayeMode);
+    // Slate: Compact view and item check boxes follow [Slate] at once.
+    connect(Slate::ViewDefaults::Settings::instance(), &Slate::ViewDefaults::Settings::compactChanged, this, &DolphinView::applySlateMode);
     auto applyCheckBoxes = [this](bool show) {
         m_view->setEnabledSelectionToggles(show ? DolphinItemListView::SelectionTogglesEnabled::True : DolphinItemListView::SelectionTogglesEnabled::FollowSetting);
     };
-    connect(Raye::ViewDefaults::Settings::instance(), &Raye::ViewDefaults::Settings::itemCheckBoxesChanged, this, applyCheckBoxes);
-    if (Raye::ViewDefaults::Settings::instance()->itemCheckBoxes()) {
+    connect(Slate::ViewDefaults::Settings::instance(), &Slate::ViewDefaults::Settings::itemCheckBoxesChanged, this, applyCheckBoxes);
+    if (Slate::ViewDefaults::Settings::instance()->itemCheckBoxes()) {
         applyCheckBoxes(true);
     }
 
@@ -180,14 +180,14 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent)
     // Don't consume mouse events
     m_placeholderLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
 
-    // Raye: Body text in the secondary colour, as Windows writes
+    // Slate: Body text in the secondary colour, as Windows writes
     // "This folder is empty." (explorer spec 3.6).
-    m_placeholderLabel->setFont(Raye::Ui::textFont(Raye::Ui::TextStyle::Body));
+    m_placeholderLabel->setFont(Slate::Ui::textFont(Slate::Ui::TextStyle::Body));
     m_placeholderLabel->setWordWrap(true);
     m_placeholderLabel->setAlignment(Qt::AlignCenter);
     {
         QPalette palette = m_placeholderLabel->palette();
-        palette.setColor(QPalette::WindowText, Raye::Ui::Tokens::current().color(Raye::Ui::TokenSet::textSecondary));
+        palette.setColor(QPalette::WindowText, Slate::Ui::Tokens::current().color(Slate::Ui::TokenSet::textSecondary));
         m_placeholderLabel->setPalette(palette);
     }
     // Set initial text and visibility
@@ -851,7 +851,7 @@ void DolphinView::deleteSelectedItems()
 
     using Iface = KIO::AskUserActionInterface;
     auto *trashJob = new KIO::DeleteOrTrashJob(list, Iface::Delete, Iface::DefaultConfirmation, this);
-    Raye::Jobs::AdminAccess::remember(trashJob, {Raye::Jobs::AdminAccess::Kind::Delete, list, {}});
+    Slate::Jobs::AdminAccess::remember(trashJob, {Slate::Jobs::AdminAccess::Kind::Delete, list, {}});
     connect(trashJob, &KJob::result, this, &DolphinView::slotDeleteFileFinished);
     m_selectNextItem = true;
     trashJob->start();
@@ -884,7 +884,7 @@ void DolphinView::copySelectedItems(const KFileItemList &selection, const QUrl &
 
     KIO::CopyJob *job = KIO::copy(selection.urlList(), destinationUrl, KIO::DefaultFlags);
     KJobWidgets::setWindow(job, this);
-    Raye::Jobs::AdminAccess::remember(job, Raye::Jobs::AdminAccess::copyOperation(job));
+    Slate::Jobs::AdminAccess::remember(job, Slate::Jobs::AdminAccess::copyOperation(job));
 
     connect(job, &KIO::CopyJob::result, this, &DolphinView::slotJobResult);
     connect(job, &KIO::CopyJob::copying, this, &DolphinView::slotItemCreatedFromJob);
@@ -907,7 +907,7 @@ void DolphinView::moveSelectedItems(const KFileItemList &selection, const QUrl &
 
     KIO::CopyJob *job = KIO::move(selection.urlList(), destinationUrl, KIO::DefaultFlags);
     KJobWidgets::setWindow(job, this);
-    Raye::Jobs::AdminAccess::remember(job, Raye::Jobs::AdminAccess::copyOperation(job));
+    Slate::Jobs::AdminAccess::remember(job, Slate::Jobs::AdminAccess::copyOperation(job));
 
     connect(job, &KIO::CopyJob::result, this, &DolphinView::slotJobResult);
     connect(job, &KIO::CopyJob::moving, this, &DolphinView::slotItemCreatedFromJob);
@@ -991,11 +991,11 @@ void DolphinView::stopLoading()
 void DolphinView::updatePalette()
 {
     QColor color = KColorScheme(isActiveWindow() ? QPalette::Active : QPalette::Inactive, KColorScheme::View).background().color();
-    // Raye: with a Raye palette the content area is the layer colour, the
-    // same as the Raye schemes' view background, even where no scheme is
+    // Slate: with a Slate palette the content area is the layer colour, the
+    // same as the Slate schemes' view background, even where no scheme is
     // installed (the render harness).
-    if (Raye::Ui::TokenSet::isRayePalette(QApplication::palette())) {
-        color = Raye::Ui::Tokens::current().color(Raye::Ui::TokenSet::bgLayerSolid);
+    if (Slate::Ui::TokenSet::isSlatePalette(QApplication::palette())) {
+        color = Slate::Ui::Tokens::current().color(Slate::Ui::TokenSet::bgLayerSolid);
     }
     if (!m_active) {
         color.setAlpha(150);
@@ -1457,9 +1457,9 @@ void DolphinView::dropUrls(const QUrl &destUrl, QDropEvent *dropEvent, QWidget *
     if (job) {
         connect(job, &KIO::DropJob::result, this, &DolphinView::slotJobResult);
         connect(job, &KIO::DropJob::copyJobStarted, this, [job](KIO::CopyJob *copyJob) {
-            const auto op = Raye::Jobs::AdminAccess::copyOperation(copyJob);
-            Raye::Jobs::AdminAccess::remember(copyJob, op);
-            Raye::Jobs::AdminAccess::remember(job, op);
+            const auto op = Slate::Jobs::AdminAccess::copyOperation(copyJob);
+            Slate::Jobs::AdminAccess::remember(copyJob, op);
+            Slate::Jobs::AdminAccess::remember(job, op);
         });
 
         if (destUrl == url()) {
@@ -1559,7 +1559,7 @@ void DolphinView::onDirectoryLoadingCompletedAfterJob()
 
 void DolphinView::slotJobResult(KJob *job)
 {
-    if (job->error() && job->error() != KIO::ERR_USER_CANCELED && !Raye::Jobs::AdminAccess::offerRedo(job, this)) {
+    if (job->error() && job->error() != KIO::ERR_USER_CANCELED && !Slate::Jobs::AdminAccess::offerRedo(job, this)) {
         Q_EMIT errorMessage(job->errorString(), job->error());
     }
     if (!m_selectJobCreatedItems) {
@@ -1654,8 +1654,8 @@ QPair<bool, QString> DolphinView::pasteInfo() const
     const QMimeData *mimeData = QApplication::clipboard()->mimeData();
     QPair<bool, QString> info;
     info.second = KIO::pasteActionText(mimeData, &info.first, rootItem());
-    // Raye: pasting into a folder that needs admin asks for it (adminaccess.h).
-    if (!info.first && rootItem().isLocalFile() && Raye::Jobs::AdminAccess::available()) {
+    // Slate: pasting into a folder that needs admin asks for it (adminaccess.h).
+    if (!info.first && rootItem().isLocalFile() && Slate::Jobs::AdminAccess::available()) {
         info.first = mimeData && mimeData->hasUrls();
     }
     return info;
@@ -1769,15 +1769,15 @@ QUrl DolphinView::openItemAsFolderUrl(const KFileItem &item, const bool browseTh
         const QString &mimetype = item.mimetype();
 
         if (browseThroughArchives && item.isFile() && url.isLocalFile()) {
-            // Raye: the archives the Raye engine reads open in rayearchive:/,
+            // Slate: the archives the Slate engine reads open in slatearchive:/,
             // a file without extension too when its content is an archive.
-            QUrl raye = Raye::Archive::browseUrl(url, mimetype);
-            if (raye.isEmpty() && mimetype == QLatin1String("application/octet-stream")
-                && !Raye::Archive::detectFormat(url.toLocalFile()).isEmpty()) {
-                raye = Raye::Archive::entryUrl(url.toLocalFile(), QString());
+            QUrl slate = Slate::Archive::browseUrl(url, mimetype);
+            if (slate.isEmpty() && mimetype == QLatin1String("application/octet-stream")
+                && !Slate::Archive::detectFormat(url.toLocalFile()).isEmpty()) {
+                slate = Slate::Archive::entryUrl(url.toLocalFile(), QString());
             }
-            if (!raye.isEmpty()) {
-                return raye;
+            if (!slate.isEmpty()) {
+                return slate;
             }
             // Generic mechanism for redirecting to tar:/<path>/ when clicking on a tar file,
             // zip:/<path>/ when clicking on a zip file, etc.
@@ -2063,7 +2063,7 @@ void DolphinView::slotDeleteFileFinished(KJob *job)
     if (job->error() == 0) {
         selectNextItem(); // Fixes BUG: 419914 via selecting next item
         Q_EMIT operationCompletedMessage(i18nc("@info:status", "Delete operation completed."));
-    } else if (job->error() != KIO::ERR_USER_CANCELED && !Raye::Jobs::AdminAccess::offerRedo(job, this)) {
+    } else if (job->error() != KIO::ERR_USER_CANCELED && !Slate::Jobs::AdminAccess::offerRedo(job, this)) {
         Q_EMIT errorMessage(job->errorString(), job->error());
     }
 }
@@ -2297,9 +2297,9 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
             KIO::Job *job = KIO::moveAs(oldUrl, newUrl);
             KJobWidgets::setWindow(job, this);
             KIO::FileUndoManager::self()->recordJob(KIO::FileUndoManager::Rename, {oldUrl}, newUrl, job);
-            Raye::Jobs::AdminAccess::remember(job, {Raye::Jobs::AdminAccess::Kind::Rename, {oldUrl}, newUrl});
+            Slate::Jobs::AdminAccess::remember(job, {Slate::Jobs::AdminAccess::Kind::Rename, {oldUrl}, newUrl});
             connect(job, &KJob::result, this, [this](KJob *job) {
-                if (job->error() && job->error() != KIO::ERR_USER_CANCELED && !Raye::Jobs::AdminAccess::offerRedo(job, this)) {
+                if (job->error() && job->error() != KIO::ERR_USER_CANCELED && !Slate::Jobs::AdminAccess::offerRedo(job, this)) {
                     job->uiDelegate()->showErrorMessage();
                 }
             });
@@ -2351,15 +2351,15 @@ void DolphinView::applyViewProperties(const ViewProperties &props)
 {
     m_view->beginTransaction();
 
-    // Raye: the Windows mode comes with its sizes; applied after the layout.
-    int rayeMode = props.rayeViewMode();
-    if (rayeMode < 0) {
+    // Slate: the Windows mode comes with its sizes; applied after the layout.
+    int slateMode = props.slateViewMode();
+    if (slateMode < 0) {
         const ViewModeSettings settings(props.viewMode());
         const int size = props.previewsShown() ? settings.previewSize() : settings.iconSize();
-        rayeMode = int(Raye::ViewDefaults::modeFor(Raye::ViewDefaults::Layout(int(props.viewMode())), size));
+        slateMode = int(Slate::ViewDefaults::modeFor(Slate::ViewDefaults::Layout(int(props.viewMode())), size));
     }
-    const bool rayeModeChanged = rayeMode != m_rayeMode;
-    m_rayeMode = rayeMode;
+    const bool slateModeChanged = slateMode != m_slateMode;
+    m_slateMode = slateMode;
 
     const Mode mode = props.viewMode();
     if (m_mode != mode) {
@@ -2455,10 +2455,10 @@ void DolphinView::applyViewProperties(const ViewProperties &props)
         header->setSidePadding(DetailsModeSettings::leftPadding(), DetailsModeSettings::rightPadding());
     }
 
-    applyRayeMode();
+    applySlateMode();
     m_view->endTransaction();
-    if (rayeModeChanged) {
-        Q_EMIT rayeViewModeChanged(m_rayeMode);
+    if (slateModeChanged) {
+        Q_EMIT slateViewModeChanged(m_slateMode);
     }
 }
 
@@ -2550,9 +2550,9 @@ void DolphinView::pasteToUrl(const QUrl &url)
     m_selectJobCreatedItems = true;
     connect(job, &KIO::PasteJob::itemCreated, this, &DolphinView::slotItemCreated);
     connect(job, &KIO::PasteJob::copyJobStarted, this, [this, job](const KIO::CopyJob *copyJob) {
-        const auto op = Raye::Jobs::AdminAccess::copyOperation(copyJob);
-        Raye::Jobs::AdminAccess::remember(const_cast<KIO::CopyJob *>(copyJob), op);
-        Raye::Jobs::AdminAccess::remember(job, op);
+        const auto op = Slate::Jobs::AdminAccess::copyOperation(copyJob);
+        Slate::Jobs::AdminAccess::remember(const_cast<KIO::CopyJob *>(copyJob), op);
+        Slate::Jobs::AdminAccess::remember(job, op);
         connect(copyJob, &KIO::CopyJob::copying, this, &DolphinView::slotItemCreatedFromJob);
         connect(copyJob, &KIO::CopyJob::moving, this, &DolphinView::slotItemCreatedFromJob);
         connect(copyJob, &KIO::CopyJob::warning, this, [this](KJob *job, const QString & /*warning*/) {
@@ -2607,7 +2607,7 @@ void DolphinView::updateWritableState()
     }
 
     KFileItemListProperties capabilities(KFileItemList() << item);
-    m_isFolderWritable = Raye::Jobs::AdminAccess::allowsWrite(capabilities.supportsWriting(), item.isLocalFile(), Raye::Jobs::AdminAccess::available());
+    m_isFolderWritable = Slate::Jobs::AdminAccess::allowsWrite(capabilities.supportsWriting(), item.isLocalFile(), Slate::Jobs::AdminAccess::available());
 
     if (m_isFolderWritable != wasFolderWritable) {
         Q_EMIT writeStateChanged(m_isFolderWritable);
@@ -2675,40 +2675,40 @@ void DolphinView::copyPathToClipboard()
 
 void DolphinView::slotIncreaseZoom()
 {
-    // Raye: Ctrl+wheel steps through Windows' modes, bigger first.
-    setRayeViewMode(Raye::ViewDefaults::step(Raye::ViewDefaults::Mode(m_rayeMode), -1));
+    // Slate: Ctrl+wheel steps through Windows' modes, bigger first.
+    setSlateViewMode(Slate::ViewDefaults::step(Slate::ViewDefaults::Mode(m_slateMode), -1));
 }
 
 void DolphinView::slotDecreaseZoom()
 {
-    setRayeViewMode(Raye::ViewDefaults::step(Raye::ViewDefaults::Mode(m_rayeMode), 1));
+    setSlateViewMode(Slate::ViewDefaults::step(Slate::ViewDefaults::Mode(m_slateMode), 1));
 }
 
-void DolphinView::setRayeViewMode(Raye::ViewDefaults::Mode mode)
+void DolphinView::setSlateViewMode(Slate::ViewDefaults::Mode mode)
 {
-    if (int(mode) == m_rayeMode && Raye::ViewDefaults::spec(mode).layout == Raye::ViewDefaults::Layout(int(m_mode))) {
+    if (int(mode) == m_slateMode && Slate::ViewDefaults::spec(mode).layout == Slate::ViewDefaults::Layout(int(m_mode))) {
         return;
     }
     m_container->horizontalScrollBar()->setValue(0);
     m_container->verticalScrollBar()->setValue(0);
     ViewProperties props(viewPropertiesUrl());
-    props.setRayeViewMode(int(mode));
+    props.setSlateViewMode(int(mode));
     applyViewProperties(props);
 }
 
-Raye::ViewDefaults::Mode DolphinView::rayeViewMode() const
+Slate::ViewDefaults::Mode DolphinView::slateViewMode() const
 {
-    return Raye::ViewDefaults::Mode(m_rayeMode);
+    return Slate::ViewDefaults::Mode(m_slateMode);
 }
 
-void DolphinView::applyRayeMode()
+void DolphinView::applySlateMode()
 {
-    const auto mode = Raye::ViewDefaults::Mode(m_rayeMode);
-    const Raye::ViewDefaults::ModeSpec spec = Raye::ViewDefaults::spec(mode, Raye::ViewDefaults::Settings::instance()->compact());
-    m_view->setRayeMetrics(spec.rowHeight, spec.cellWidth, Raye::ViewDefaults::flowsInRows(mode));
+    const auto mode = Slate::ViewDefaults::Mode(m_slateMode);
+    const Slate::ViewDefaults::ModeSpec spec = Slate::ViewDefaults::spec(mode, Slate::ViewDefaults::Settings::instance()->compact());
+    m_view->setSlateMetrics(spec.rowHeight, spec.cellWidth, Slate::ViewDefaults::flowsInRows(mode));
     // Tiles: the name, then the type and the size under it, like Windows.
     // In memory only: List keeps the roles stored for the compact layout.
-    const QList<QByteArray> roles = mode == Raye::ViewDefaults::Mode::Tiles ? QList<QByteArray>{"text", "type", "size"} : m_visibleRoles;
+    const QList<QByteArray> roles = mode == Slate::ViewDefaults::Mode::Tiles ? QList<QByteArray>{"text", "type", "size"} : m_visibleRoles;
     if (m_view->visibleRoles() != roles) {
         m_view->setVisibleRoles(roles);
     }
@@ -2758,9 +2758,9 @@ void DolphinView::updatePlaceholderLabel()
     } else if (!nameFilter().isEmpty()) {
         m_placeholderLabel->setText(i18n("No items matching the filter"));
     } else if (m_url.scheme() == QLatin1String("baloosearch") || m_url.scheme() == QLatin1String("filenamesearch")) {
-        m_placeholderLabel->setText(i18nd("raye-files", "No items match your search.")); // Raye
+        m_placeholderLabel->setText(i18nd("slate-files", "No items match your search.")); // Slate
     } else if (m_url.scheme() == QLatin1String("trash") && m_url.path() == QLatin1String("/")) {
-        m_placeholderLabel->setText(i18nd("raye-files", "This folder is empty.")); // Raye: as Windows says in the Recycle Bin
+        m_placeholderLabel->setText(i18nd("slate-files", "This folder is empty.")); // Slate: as Windows says in the Recycle Bin
     } else if (m_url.scheme() == QLatin1String("tags")) {
         if (m_url.path() == QLatin1Char('/')) {
             m_placeholderLabel->setText(i18n("No tags"));
@@ -2782,7 +2782,7 @@ void DolphinView::updatePlaceholderLabel()
     } else if (m_url.scheme() == QLatin1String("bluetooth")) {
         m_placeholderLabel->setText(i18n("No Bluetooth devices found"));
     } else {
-        m_placeholderLabel->setText(i18nd("raye-files", "This folder is empty.")); // Raye
+        m_placeholderLabel->setText(i18nd("slate-files", "This folder is empty.")); // Slate
     }
 
     m_placeholderLabel->setVisible(true);
@@ -2832,10 +2832,10 @@ void DolphinView::setPreferredSortOrder(const QByteArray &role, Qt::SortOrder or
 
 namespace
 {
-// Raye: the Preview pane (src/raye/preview) cannot see KParts' headers; this
+// Slate: the Preview pane (src/slate/preview) cannot see KParts' headers; this
 // file can, so it tells the pane where a part keeps its widget.
-const bool rayePartWidgetResolver = [] {
-    Raye::Preview::setPartWidgetResolver([](QObject *object) -> QWidget * {
+const bool slatePartWidgetResolver = [] {
+    Slate::Preview::setPartWidgetResolver([](QObject *object) -> QWidget * {
         auto *part = qobject_cast<KParts::Part *>(object);
         return part ? part->widget() : nullptr;
     });
@@ -2843,12 +2843,12 @@ const bool rayePartWidgetResolver = [] {
 }();
 }
 
-namespace RayeViewShowcase
+namespace SlateViewShowcase
 {
-// Raye: the render harness (tests/raye/harness) shows a folder of 40 mixed
+// Slate: the render harness (tests/slate/harness) shows a folder of 40 mixed
 // files in each of the eight view modes, grouped by date and empty, in a
 // real DolphinView. Nothing here runs outside the harness.
-using Raye::ViewDefaults::Mode;
+using Slate::ViewDefaults::Mode;
 
 // Settings and view properties of the harness only, never the account's.
 void isolate()
@@ -2929,7 +2929,7 @@ QWidget *makeView(QWidget *parent, Mode mode, bool grouped)
     layout->setContentsMargins(0, 0, 0, 8);
     auto *view = new DolphinView(QUrl::fromLocalFile(fixtureFolder()), frame);
     layout->addWidget(view);
-    view->setRayeViewMode(mode);
+    view->setSlateViewMode(mode);
     if (grouped) {
         view->setSortRole(QByteArrayLiteral("modificationtime"));
         view->setGroupedSorting(true);
@@ -2938,18 +2938,18 @@ QWidget *makeView(QWidget *parent, Mode mode, bool grouped)
 }
 
 const bool registered = [] {
-    for (int m = 0; m < Raye::ViewDefaults::ModeCount; ++m) {
+    for (int m = 0; m < Slate::ViewDefaults::ModeCount; ++m) {
         const Mode mode = Mode(m);
-        const QString id = Raye::ViewDefaults::modeId(mode);
+        const QString id = Slate::ViewDefaults::modeId(mode);
         const QString name = QStringLiteral("View-") + id;
-        Raye::Ui::Showcase::add(name, QStringLiteral("A folder of 40 files in the %1 mode").arg(id), [mode](QWidget *parent) {
+        Slate::Ui::Showcase::add(name, QStringLiteral("A folder of 40 files in the %1 mode").arg(id), [mode](QWidget *parent) {
             return makeView(parent, mode, false);
         });
     }
-    Raye::Ui::Showcase::add(QStringLiteral("View-grouped"), QStringLiteral("Details grouped by date modified"), [](QWidget *parent) {
+    Slate::Ui::Showcase::add(QStringLiteral("View-grouped"), QStringLiteral("Details grouped by date modified"), [](QWidget *parent) {
         return makeView(parent, Mode::Details, true);
     });
-    Raye::Ui::Showcase::add(QStringLiteral("View-empty"), QStringLiteral("An empty folder"), [](QWidget *parent) {
+    Slate::Ui::Showcase::add(QStringLiteral("View-empty"), QStringLiteral("An empty folder"), [](QWidget *parent) {
         isolate();
         static QTemporaryDir empty;
         auto *frame = new QWidget(parent);

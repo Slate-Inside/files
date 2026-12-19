@@ -1,11 +1,11 @@
-raye-files (25.12.3+raye20) resolute; urgency=medium
+slate-files (25.12.3+slate20) resolute; urgency=medium
 
   * Open and Save windows: Home, Gallery and This PC open real folders
     instead of showing "Loading canceled".
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 10:20:00 -0000
 
-raye-files (25.12.3+raye19) resolute; urgency=medium
+slate-files (25.12.3+slate19) resolute; urgency=medium
 
   * File dialogs: messages wrap instead of being cut, and the window
     behind no longer stays greyed.
@@ -14,11 +14,11 @@ raye-files (25.12.3+raye19) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 07:54:41 -0000
 
-raye-files (25.12.3+raye18) resolute; urgency=medium
+slate-files (25.12.3+slate18) resolute; urgency=medium
 
   * Internal disks are no longer shown as "USB Drive": the device decides,
     not the folder it is mounted on.
-  * The system drive is named Raye instead of root, and the boot
+  * The system drive is named Slate instead of root, and the boot
     partitions are no longer listed.
   * A network share set to mount on use (like a NAS) stays listed after it
     goes idle, and This PC and the sidebar never freeze waiting for it.
@@ -26,21 +26,21 @@ raye-files (25.12.3+raye18) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 10:12:37 +0000
 
-raye-files (25.12.3+raye17) resolute; urgency=medium
+slate-files (25.12.3+slate17) resolute; urgency=medium
 
-  * Raye's additions to Files are now available in Spanish, German,
+  * Slate's additions to Files are now available in Spanish, German,
     Brazilian Portuguese and Italian.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 07:30:00 +0000
 
-raye-files (25.12.3+raye16) resolute; urgency=medium
+slate-files (25.12.3+slate16) resolute; urgency=medium
 
   * The copy window's title no longer has a stray mark drawn over its
     percentage.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 19:30:00 +0000
 
-raye-files (25.12.3+raye15) resolute; urgency=medium
+slate-files (25.12.3+slate15) resolute; urgency=medium
 
   * The Explorer no longer freezes when a network share or an automatic
     mount is unreachable; those drives read "Unavailable".
@@ -55,7 +55,7 @@ raye-files (25.12.3+raye15) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
 
-raye-files (25.12.3+raye14) resolute; urgency=medium
+slate-files (25.12.3+slate14) resolute; urgency=medium
 
   * Home, This PC, Gallery and the dialogs share one engine, so more tabs
     cost less memory.
@@ -64,7 +64,7 @@ raye-files (25.12.3+raye14) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 16:00:00 +0000
 
-raye-files (25.12.3+raye13) resolute; urgency=medium
+slate-files (25.12.3+slate13) resolute; urgency=medium
 
   * Scrolling with the mouse wheel moves about three lines per notch
     everywhere in the Explorer.
@@ -76,14 +76,14 @@ raye-files (25.12.3+raye13) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 06:00:00 +0000
 
-raye-files (25.12.3+raye12) resolute; urgency=medium
+slate-files (25.12.3+slate12) resolute; urgency=medium
 
   * The light taskbar colour of the theme, in the Explorer's own windows too.
   * French for "Click to open" and "This drive could not be opened.".
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 18 Nov 2026 13:31:51 +0000
 
-raye-files (25.12.3+raye11) resolute; urgency=medium
+slate-files (25.12.3+slate11) resolute; urgency=medium
 
   * Dialogs (Folder options, Properties...) move only by their title strip:
     a click inside no longer drags the window away.
@@ -91,13 +91,13 @@ raye-files (25.12.3+raye11) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 14:36:39 +0000
 
-raye-files (25.12.3+raye10) resolute; urgency=high
+slate-files (25.12.3+slate10) resolute; urgency=high
 
-  * Every folder of the Raye drive is shown: no /.hidden list anymore.
+  * Every folder of the Slate drive is shown: no /.hidden list anymore.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 00:16:36 +0000
 
-raye-files (25.12.3+raye9) resolute; urgency=high
+slate-files (25.12.3+slate9) resolute; urgency=high
 
   * This PC: USB sticks and disks that are plugged in but not mounted show
     up, and open on click.
@@ -105,14 +105,14 @@ raye-files (25.12.3+raye9) resolute; urgency=high
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 00:05:49 +0000
 
-raye-files (25.12.3+raye8) resolute; urgency=high
+slate-files (25.12.3+slate8) resolute; urgency=high
 
   * Details view: the column header (Name, Date modified, Type, Size) is now
     opaque, so files no longer show through it when scrolling.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 18:15:00 +0000
 
-raye-files (25.12.3+raye7) resolute; urgency=high
+slate-files (25.12.3+slate7) resolute; urgency=high
 
   * Navigation pane: clicking a USB stick, disk or optical drive that is
     plugged in but not mounted now mounts it and opens it, and says why
@@ -120,7 +120,7 @@ raye-files (25.12.3+raye7) resolute; urgency=high
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 18:03:18 +0000
 
-raye-files (25.12.3+raye6) resolute; urgency=medium
+slate-files (25.12.3+slate6) resolute; urgency=medium
 
   * Map network drive: connect a shared folder (\\server\share) into a
     folder of yours, as a guest or with a name and password kept in the
@@ -141,9 +141,9 @@ raye-files (25.12.3+raye6) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 13 Nov 2026 18:11:49 +0000
 
-raye-files (25.12.3+raye5) resolute; urgency=medium
+slate-files (25.12.3+slate5) resolute; urgency=medium
 
-  * Files opens, extracts and makes archives with the Raye archive
+  * Files opens, extracts and makes archives with the Slate archive
     engine: ZIP, 7z, RAR, tar and more open like folders, even with no
     extension. Extract all, Extract here and Extract to; Compress to
     ZIP, 7z or tar.zst; an Add to archive window with levels, methods,
@@ -153,7 +153,7 @@ raye-files (25.12.3+raye5) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:41:21 +0000
 
-raye-files (25.12.3+raye3) resolute; urgency=medium
+slate-files (25.12.3+slate3) resolute; urgency=medium
 
   * Files opens as a Windows-style window: tabs in the title row,
     address row with search, command bar, navigation pane, Details and
@@ -173,13 +173,13 @@ raye-files (25.12.3+raye3) resolute; urgency=medium
   * New offers Folder, Shortcut, Text document and Compressed (zipped)
     folder, and a new file starts with its name ready to type. Column
     headers are never cut.
-  * Files follows the new Raye Night and Day colours.
+  * Files follows the new Slate Night and Day colours.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 11 Nov 2026 13:00:51 +0000
 
-raye-files (25.12.3+raye2) resolute; urgency=medium
+slate-files (25.12.3+slate2) resolute; urgency=medium
 
-  * Raye Open and Save dialogs for every app, with a search box, and they
+  * Slate Open and Save dialogs for every app, with a search box, and they
     keep their size.
   * Address row, command bar, panes, tabs in the title row, archives and a
     Home page.
@@ -190,10 +190,10 @@ raye-files (25.12.3+raye2) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 08 Nov 2026 11:07:43 +0000
 
-raye-files (25.12.3+raye1) resolute; urgency=medium
+slate-files (25.12.3+slate1) resolute; urgency=medium
 
-  * Files: Dolphin 25.12.3 imported as the Raye file explorer, packaged as
-    raye-files (replaces dolphin and dolphin-data, uses the system
+  * Files: Dolphin 25.12.3 imported as the Slate file explorer, packaged as
+    slate-files (replaces dolphin and dolphin-data, uses the system
     libdolphinvcs6).
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 30 Oct 2026 08:20:00 +0000

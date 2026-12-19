@@ -41,7 +41,7 @@ ecm_setup_version(${RELEASE_SERVICE_VERSION} VARIABLE_PREFIX DOLPHIN
                   VERSION_HEADER "${CMAKE_CURRENT_BINARY_DIR}/src/dolphin_version.h"
 )
 
-# Raye: the version control interface is not ours. We link the system
+# Slate: the version control interface is not ours. We link the system
 # library of the same release so its plugins keep loading into Files, and
 # we build and install nothing of it.
 find_package(DolphinVcs REQUIRED)
@@ -63,7 +63,7 @@ find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     DBus
 )
 
-# Raye: Files' own pages are QML, shown in the widget window through
+# Slate: Files' own pages are QML, shown in the widget window through
 # QQuickWidget. Looked up here so every directory sees the targets.
 find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     Qml
@@ -186,18 +186,18 @@ endif()
 add_subdirectory(src)
 add_subdirectory(doc)
 add_subdirectory(appiumtests)
-# Raye: the raye-files catalog (its pot and merge targets) and the Raye tests.
+# Slate: the slate-files catalog (its pot and merge targets) and the Slate tests.
 add_subdirectory(po)
-# Raye: settings shipped under /etc/xdg (config/) and data files (data/*/).
+# Slate: settings shipped under /etc/xdg (config/) and data files (data/*/).
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/config/CMakeLists.txt)
     add_subdirectory(config)
 endif()
 add_subdirectory(data)
 if(BUILD_TESTING)
-    add_subdirectory(tests/raye)
+    add_subdirectory(tests/slate)
 endif()
 
-# Raye: no DolphinVcs CMake package, no development headers. Files is an
+# Slate: no DolphinVcs CMake package, no development headers. Files is an
 # application, not a library: it ships nothing under /usr/include.
 
 if(FLATPAK)

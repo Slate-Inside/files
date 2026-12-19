@@ -10,7 +10,7 @@
 
 #include <KPropertiesDialog>
 
-#include "raye/properties/propertiesdialog.h"
+#include "slate/properties/propertiesdialog.h"
 #include <KWindowSystem>
 
 #include <QDBusConnection>
@@ -57,7 +57,7 @@ void DBusInterface::ShowItemProperties(const QStringList &uriList, const QString
     const QList<QUrl> urls = Dolphin::validateUris(uriList);
     if (!urls.isEmpty()) {
         KWindowSystem::setCurrentXdgActivationToken(startUpId);
-        Raye::Properties::showProperties(urls);
+        Slate::Properties::showProperties(urls);
     }
 }
 

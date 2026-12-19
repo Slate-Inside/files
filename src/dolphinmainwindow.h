@@ -48,7 +48,7 @@ class KRecentFilesAction;
 class KToolBarPopupAction;
 class QToolButton;
 class PlacesPanel;
-namespace Raye::Window
+namespace Slate::Window
 {
 class Shell;
 }
@@ -699,14 +699,14 @@ private:
      */
     void setupDockWidgets();
 
-    // Raye: the Windows window around the tabs (dolphinmainwindow_raye.cpp).
-    void rayeAddActions();
-    void rayeApplyShortcuts();
-    void rayeSetupWindow();
-    void rayeActiveViewChanged(DolphinViewContainer *container);
-    void rayeUpdateShell();
-    void rayeShowRightPane();
-    void rayeCreateItem(const QString &baseName, const QString &suffix, const QByteArray &content);
+    // Slate: the Windows window around the tabs (dolphinmainwindow_slate.cpp).
+    void slateAddActions();
+    void slateApplyShortcuts();
+    void slateSetupWindow();
+    void slateActiveViewChanged(DolphinViewContainer *container);
+    void slateUpdateShell();
+    void slateShowRightPane();
+    void slateCreateItem(const QString &baseName, const QString &suffix, const QByteArray &content);
 
     /**
      * Initializes or re-initializes the KFileItemActions instance.
@@ -800,8 +800,8 @@ private:
 
     TerminalPanel *m_terminalPanel;
     PlacesPanel *m_placesPanel;
-    Raye::Window::Shell *m_rayeShell = nullptr;
-    QList<QMetaObject::Connection> m_rayeViewConnections;
+    Slate::Window::Shell *m_slateShell = nullptr;
+    QList<QMetaObject::Connection> m_slateViewConnections;
     bool m_tearDownFromPlacesRequested;
 
     KToolBarPopupAction *m_backAction;

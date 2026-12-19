@@ -13,8 +13,8 @@
 
 class InformationPanelContent;
 
-// Raye: the Details and Preview panes (src/raye/preview).
-namespace Raye::Preview
+// Slate: the Details and Preview panes (src/slate/preview).
+namespace Slate::Preview
 {
 class RightPane;
 }
@@ -41,10 +41,10 @@ public:
     void readSettings() override;
 
     /**
-     * Raye: the Details / Preview pane this panel shows (explorer spec 3.8).
+     * Slate: the Details / Preview pane this panel shows (explorer spec 3.8).
      * The window picks the mode with Alt+Shift+P and Alt+P.
      */
-    Raye::Preview::RightPane *rightPane() const;
+    Slate::Preview::RightPane *rightPane() const;
 
 Q_SIGNALS:
     void urlActivated(const QUrl &url);
@@ -161,8 +161,8 @@ private:
 
     KIO::Job *m_folderStatJob;
 
-    InformationPanelContent *m_content; // Raye: never made, the Raye panes replace it
-    Raye::Preview::RightPane *m_raye = nullptr;
+    InformationPanelContent *m_content; // Slate: never made, the Slate panes replace it
+    Slate::Preview::RightPane *m_slate = nullptr;
     bool m_inConfigurationMode = false;
 };
 

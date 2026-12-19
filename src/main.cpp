@@ -16,7 +16,7 @@
 #include "archive/archiveformat.h"
 #include "archive/archiveurl.h"
 #include "global.h"
-#include "raye/firstrun/firstrun.h"
+#include "slate/firstrun/firstrun.h"
 #if HAVE_KUSERFEEDBACK
 #include "userfeedback/dolphinfeedbackprovider.h"
 #endif
@@ -97,20 +97,20 @@ int main(int argc, char **argv)
 
     KLocalizedString::setApplicationDomain(dolphinTranslationDomain);
 
-    // Raye: the app is called Files; Dolphin's credits and licence stay.
+    // Slate: the app is called Files; Dolphin's credits and licence stay.
     // The component name stays "dolphin" so dolphinrc, kxmlgui5/dolphin and
     // plugins keep working.
     KAboutData aboutData(QStringLiteral("dolphin"),
-                         i18nd("raye-files", "Files"),
+                         i18nd("slate-files", "Files"),
                          QStringLiteral(DOLPHIN_VERSION_STRING),
-                         i18nd("raye-files", "Files, based on Dolphin"),
+                         i18nd("slate-files", "Files, based on Dolphin"),
                          KAboutLicense::GPL,
                          i18nc("@info:credit", "© 2006–2025 The Dolphin Developers"));
     aboutData.setHomepage(QStringLiteral("https://apps.kde.org/dolphin"));
-    // Raye: Files is a modified Dolphin, its crashes are not KDE's to sort
+    // Slate: Files is a modified Dolphin, its crashes are not KDE's to sort
     // out. No bug address, so the crash reporter does not offer bugs.kde.org.
     aboutData.setBugAddress(QByteArray());
-    // Raye: the About box shows the Files icon of the desktop file.
+    // Slate: the About box shows the Files icon of the desktop file.
     aboutData.setProgramLogo(QIcon::fromTheme(QStringLiteral("system-file-manager")));
     aboutData.addAuthor(i18nc("@info:credit", "Felix Ernst"),
                         i18nc("@info:credit", "Maintainer (since 2021) and developer"),
@@ -166,14 +166,14 @@ int main(int argc, char **argv)
     const bool adminWorkerInfoWanted = parser.isSet(QStringLiteral("sudo")) || parser.isSet(QStringLiteral("admin"));
     const QStringList args = parser.positionalArguments();
     QList<QUrl> urls = Dolphin::validateUris(args);
-    // Raye: "Open" on an archive (Files is its default app) browses it.
+    // Slate: "Open" on an archive (Files is its default app) browses it.
     if (!openFiles) {
         for (QUrl &url : urls) {
             const QFileInfo info(url.toLocalFile());
             if (url.isLocalFile() && info.isFile()) {
                 const QString mime = QMimeDatabase().mimeTypeForFile(info).name();
-                if (Raye::Archive::isBrowsableMimeType(mime) || !Raye::Archive::detectFormat(info.absoluteFilePath()).isEmpty()) {
-                    url = Raye::Archive::entryUrl(info.absoluteFilePath(), QString());
+                if (Slate::Archive::isBrowsableMimeType(mime) || !Slate::Archive::detectFormat(info.absoluteFilePath()).isEmpty()) {
+                    url = Slate::Archive::entryUrl(info.absoluteFilePath(), QString());
                 }
             }
         }
@@ -235,8 +235,8 @@ int main(int argc, char **argv)
         urls.append(urls.last());
     }
 
-    // Raye: the places list made like Quick access, once per account.
-    Raye::FirstRun::runOnce();
+    // Slate: the places list made like Quick access, once per account.
+    Slate::FirstRun::runOnce();
 
     DolphinMainWindow *mainWindow = new DolphinMainWindow();
 

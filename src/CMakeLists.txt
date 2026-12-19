@@ -17,7 +17,7 @@ remove_definitions(
 
 ##########################################
 
-# Raye: libdolphinvcs is not built here. The package links the system
+# Slate: libdolphinvcs is not built here. The package links the system
 # library of the same release (find_package(DolphinVcs) at the top), so a
 # version control plugin built against it loads into Files unchanged.
 
@@ -183,7 +183,7 @@ generate_export_header(dolphinprivate BASE_NAME dolphin)
 
 target_link_libraries(
     dolphinprivate PUBLIC
-    DolphinVcs   # Raye: the system library
+    DolphinVcs   # Slate: the system library
     Qt6::Concurrent
     Qt6::DBus
     Qt6::Gui
@@ -216,18 +216,18 @@ if(HAVE_BALOO)
     )
 endif()
 
-# Raye: this library is private to Files. It is installed as
-# libraye-files-private so nothing can mistake it for Dolphin's own, and it
+# Slate: this library is private to Files. It is installed as
+# libslate-files-private so nothing can mistake it for Dolphin's own, and it
 # clashes with no file of any other package. The CMake target keeps its name
 # so the rest of the tree needs no change.
 set_target_properties(dolphinprivate PROPERTIES
-    OUTPUT_NAME raye-files-private
+    OUTPUT_NAME slate-files-private
     VERSION ${DOLPHINPRIVATE_VERSION}
     SOVERSION ${DOLPHINPRIVATE_SOVERSION}
 )
 
 install(TARGETS dolphinprivate ${KDE_INSTALL_TARGETS_DEFAULT_ARGS} LIBRARY NAMELINK_SKIP)
-# Raye: no development headers, Files ships no -dev package.
+# Slate: no development headers, Files ships no -dev package.
 
 ##########################################
 configure_file(dolphinpart.json.in ${CMAKE_CURRENT_BINARY_DIR}/dolphinpart.json @ONLY)
@@ -264,7 +264,7 @@ target_sources(dolphinstatic PRIVATE
     dolphinbookmarkhandler.cpp
     dolphindockwidget.cpp
     dolphinmainwindow.cpp
-    dolphinmainwindow_raye.cpp
+    dolphinmainwindow_slate.cpp
     dolphinviewcontainer.cpp
     dolphincontextmenu.cpp
     dolphinnavigatorswidgetaction.cpp
@@ -629,6 +629,6 @@ endif()
 
 add_subdirectory(itemactions)
 
-# Raye: our own widgets, models, jobs and pages. Each package adds a folder;
-# the globs in raye/CMakeLists.txt pick it up with no edit here.
-add_subdirectory(raye)
+# Slate: our own widgets, models, jobs and pages. Each package adds a folder;
+# the globs in slate/CMakeLists.txt pick it up with no edit here.
+add_subdirectory(slate)

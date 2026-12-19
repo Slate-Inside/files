@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.slatefiles
+Exec=@SLATE_PORTAL_BINARY@
+SystemdService=slate-files-portal.service

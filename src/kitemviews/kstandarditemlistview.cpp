@@ -9,7 +9,7 @@
 #include "kstandarditemlistview.h"
 
 #include "kstandarditemlistwidget.h"
-#include "ui/tokens.h" // Raye
+#include "ui/tokens.h" // Slate
 
 #include <KIconLoader>
 
@@ -20,7 +20,7 @@ KStandardItemListView::KStandardItemListView(QGraphicsWidget *parent)
     setAcceptDrops(true);
     setScrollOrientation(Qt::Vertical);
     setVisibleRoles({"text"});
-    // Raye: no stripes; Windows shows rows on one surface (explorer spec 1.5).
+    // Slate: no stripes; Windows shows rows on one surface (explorer spec 1.5).
     setAlternateBackgrounds(false);
 }
 
@@ -42,8 +42,8 @@ void KStandardItemListView::setItemLayout(ItemLayout layout)
     // keep the leading padding option unchanged here
     setHighlightEntireRow(itemLayoutHighlightEntireRow(layout));
     setSupportsItemExpanding(itemLayoutSupportsItemExpanding(layout));
-    // Raye: Small icons flow in rows; List keeps Dolphin's columns.
-    setScrollOrientation(layout == CompactLayout && !m_rayeFlowRows ? Qt::Horizontal : Qt::Vertical);
+    // Slate: Small icons flow in rows; List keeps Dolphin's columns.
+    setScrollOrientation(layout == CompactLayout && !m_slateFlowRows ? Qt::Horizontal : Qt::Vertical);
 
     onItemLayoutChanged(layout, previous);
 
@@ -55,43 +55,43 @@ KStandardItemListView::ItemLayout KStandardItemListView::itemLayout() const
     return m_itemLayout;
 }
 
-void KStandardItemListView::setRayeMetrics(int rowHeight, int cellWidth, bool flowRows)
+void KStandardItemListView::setSlateMetrics(int rowHeight, int cellWidth, bool flowRows)
 {
-    if (rowHeight == m_rayeRowHeight && cellWidth == m_rayeCellWidth && flowRows == m_rayeFlowRows) {
+    if (rowHeight == m_slateRowHeight && cellWidth == m_slateCellWidth && flowRows == m_slateFlowRows) {
         return;
     }
     beginTransaction();
-    m_rayeRowHeight = qMax(0, rowHeight);
-    m_rayeCellWidth = qMax(0, cellWidth);
-    m_rayeFlowRows = flowRows;
-    setScrollOrientation(m_itemLayout == CompactLayout && !m_rayeFlowRows ? Qt::Horizontal : Qt::Vertical);
+    m_slateRowHeight = qMax(0, rowHeight);
+    m_slateCellWidth = qMax(0, cellWidth);
+    m_slateFlowRows = flowRows;
+    setScrollOrientation(m_itemLayout == CompactLayout && !m_slateFlowRows ? Qt::Horizontal : Qt::Vertical);
     reapplyItemSize();
     endTransaction();
 }
 
-int KStandardItemListView::rayeRowHeight() const
+int KStandardItemListView::slateRowHeight() const
 {
-    return m_rayeRowHeight;
+    return m_slateRowHeight;
 }
 
-int KStandardItemListView::rayeCellWidth() const
+int KStandardItemListView::slateCellWidth() const
 {
-    return m_rayeCellWidth;
+    return m_slateCellWidth;
 }
 
-bool KStandardItemListView::rayeFlowRows() const
+bool KStandardItemListView::slateFlowRows() const
 {
-    return m_rayeFlowRows;
+    return m_slateFlowRows;
 }
 
 QSizeF KStandardItemListView::adjustedItemSize(const QSizeF &requested) const
 {
     QSizeF size = requested;
-    if (m_rayeRowHeight > 0 && (m_itemLayout == DetailsLayout || m_itemLayout == CompactLayout) && size.height() > 0) {
-        size.setHeight(qMax<qreal>(size.height(), m_rayeRowHeight));
+    if (m_slateRowHeight > 0 && (m_itemLayout == DetailsLayout || m_itemLayout == CompactLayout) && size.height() > 0) {
+        size.setHeight(qMax<qreal>(size.height(), m_slateRowHeight));
     }
-    if (m_rayeCellWidth > 0 && m_itemLayout != DetailsLayout && size.width() > 0) {
-        size.setWidth(m_rayeCellWidth);
+    if (m_slateCellWidth > 0 && m_itemLayout != DetailsLayout && size.width() > 0) {
+        size.setWidth(m_slateCellWidth);
     }
     return size;
 }
@@ -158,15 +158,15 @@ bool KStandardItemListView::itemLayoutSupportsItemExpanding(ItemLayout layout) c
 
 qreal KStandardItemListView::scrollSingleStep() const
 {
-    // Raye: one notch is the Windows step, about 100 px at 3 lines, whatever
+    // Slate: one notch is the Windows step, about 100 px at 3 lines, whatever
     // the font. Details moves by the number of whole rows closest to it.
     const int lines = qMax(1, QApplication::wheelScrollLines());
-    const qreal rowHeight = m_rayeRowHeight > 0 ? m_rayeRowHeight : itemSize().height();
+    const qreal rowHeight = m_slateRowHeight > 0 ? m_slateRowHeight : itemSize().height();
     if (itemLayout() == DetailsLayout && rowHeight > 0) {
-        const int rows = qMax(1, qRound(qreal(lines * Raye::Ui::Metrics::wheelLine) / rowHeight));
+        const int rows = qMax(1, qRound(qreal(lines * Slate::Ui::Metrics::wheelLine) / rowHeight));
         return rows * rowHeight / lines;
     }
-    return Raye::Ui::Metrics::wheelLine;
+    return Slate::Ui::Metrics::wheelLine;
 }
 
 void KStandardItemListView::onItemLayoutChanged(ItemLayout current, ItemLayout previous)

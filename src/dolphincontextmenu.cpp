@@ -5,7 +5,7 @@
  */
 
 #include "dolphincontextmenu.h"
-#include "raye/jobs/adminaccess.h"
+#include "slate/jobs/adminaccess.h"
 
 #include "dolphin_contextmenusettings.h"
 #include "dolphin_generalsettings.h"
@@ -19,7 +19,7 @@
 #include "trash/dolphintrash.h"
 #include "views/dolphinview.h"
 
-// Raye
+// Slate
 #include "archive/archiveformat.h"
 #include "archive/archivewizardmodels.h"
 #include "archive/archivewizards.h"
@@ -61,7 +61,7 @@ DolphinContextMenu::DolphinContextMenu(DolphinMainWindow *parent,
                                        const QUrl &baseUrl,
                                        KFileItemActions *fileItemActions,
                                        Style style)
-    : Raye::Menu::CompactMenu(parent)
+    : Slate::Menu::CompactMenu(parent)
     , m_mainWindow(parent)
     , m_fileInfo(fileInfo)
     , m_baseUrl(baseUrl)
@@ -75,7 +75,7 @@ DolphinContextMenu::DolphinContextMenu(DolphinMainWindow *parent,
 {
     QApplication::instance()->installEventFilter(this);
 
-    // Raye: Shift+right click and Shift+F10 open Dolphin's full menu at once,
+    // Slate: Shift+right click and Shift+F10 open Dolphin's full menu at once,
     // like Windows opens its old menu.
     m_full = style == Style::Full || (style == Style::Automatic && (QGuiApplication::keyboardModifiers() & Qt::ShiftModifier));
     if (m_full) {
@@ -95,7 +95,7 @@ DolphinContextMenu::~DolphinContextMenu()
 
 void DolphinContextMenu::addAllActions()
 {
-    // Raye: no hamburger menu on top: Files has no menu bar it stands in for.
+    // Slate: no hamburger menu on top: Files has no menu bar it stands in for.
 
     // get the context information
     const auto scheme = m_baseUrl.scheme();
@@ -546,21 +546,21 @@ void DolphinContextMenu::addAdditionalActions(const KFileItemListProperties &pro
     if (props.isLocal() && ContextMenuSettings::showOpenTerminal()) {
         additionalActions << m_mainWindow->actionCollection()->action(QStringLiteral("open_terminal_here"));
     }
-    // Raye: Files compresses and extracts by itself (Ark's entries are left
-    // out), and "Open as administrator" comes back in Raye's words.
-    m_fileItemActions->addActionsTo(this, KFileItemActions::MenuActionSource::All, additionalActions, Raye::Menu::excludedPlugins());
-    if (props.isLocal() && Raye::Menu::adminAvailable()) {
+    // Slate: Files compresses and extracts by itself (Ark's entries are left
+    // out), and "Open as administrator" comes back in Slate's words.
+    m_fileItemActions->addActionsTo(this, KFileItemActions::MenuActionSource::All, additionalActions, Slate::Menu::excludedPlugins());
+    if (props.isLocal() && Slate::Menu::adminAvailable()) {
         const KFileItemList items = props.items();
         const bool oneFolder = items.count() == 1 && items.first().isDir();
         const QUrl target = oneFolder ? items.first().url() : (items.isEmpty() ? m_baseUrl : QUrl());
         if (!target.isEmpty() || (items.count() == 1 && !items.first().isDir())) {
-            QAction *admin = addAction(QIcon::fromTheme(Raye::Menu::CompactMenu::iconName(QStringLiteral("open_admin"))),
-                                       Raye::Menu::CompactMenu::defaultText(QStringLiteral("open_admin")));
+            QAction *admin = addAction(QIcon::fromTheme(Slate::Menu::CompactMenu::iconName(QStringLiteral("open_admin"))),
+                                       Slate::Menu::CompactMenu::defaultText(QStringLiteral("open_admin")));
             admin->setObjectName(QStringLiteral("open_admin"));
             const QUrl item = items.count() == 1 ? items.first().url() : m_baseUrl;
             const bool folder = oneFolder || items.isEmpty();
             connect(admin, &QAction::triggered, this, [this, item, folder]() {
-                const QUrl url = Raye::Menu::adminUrl(item);
+                const QUrl url = Slate::Menu::adminUrl(item);
                 if (url.isEmpty()) {
                     return;
                 }
@@ -584,8 +584,8 @@ void DolphinContextMenu::addAdditionalActions(const KFileItemListProperties &pro
     }
 }
 
-// Raye: the compact menu. The table of what shows for which selection is
-// Raye::Menu::plan() (src/raye/menu); this part says what each item does in
+// Slate: the compact menu. The table of what shows for which selection is
+// Slate::Menu::plan() (src/slate/menu); this part says what each item does in
 // a Files window.
 
 QList<QUrl> DolphinContextMenu::selectedUrls() const
@@ -593,33 +593,33 @@ QList<QUrl> DolphinContextMenu::selectedUrls() const
     return m_selectedItems.urlList();
 }
 
-Raye::Menu::Selection DolphinContextMenu::rayeSelection()
+Slate::Menu::Selection DolphinContextMenu::slateSelection()
 {
-    Raye::Menu::Selection selection;
+    Slate::Menu::Selection selection;
     const QString scheme = m_baseUrl.scheme();
     if (scheme == QLatin1String("trash")) {
-        selection.place = Raye::Menu::Place::RecycleBin;
+        selection.place = Slate::Menu::Place::RecycleBin;
     } else if (scheme.contains(QLatin1String("search")) || scheme.contains(QLatin1String("timeline")) || scheme == QLatin1String("recentlyused")) {
-        selection.place = Raye::Menu::Place::Search;
+        selection.place = Slate::Menu::Place::Search;
     }
     selection.background = m_fileInfo.isNull() || m_selectedItems.isEmpty();
 
     const KFileItem base = baseFileItem();
     if (selection.background) {
         selection.local = base.isLocalFile() || !base.localPath().isEmpty();
-        // Raye: in a folder that needs admin, Paste and New ask for it.
-        selection.writable = Raye::Jobs::AdminAccess::allowsWrite(base.isWritable(), selection.local, Raye::Jobs::AdminAccess::available());
+        // Slate: in a folder that needs admin, Paste and New ask for it.
+        selection.writable = Slate::Jobs::AdminAccess::allowsWrite(base.isWritable(), selection.local, Slate::Jobs::AdminAccess::available());
     } else {
         for (const KFileItem &item : std::as_const(m_selectedItems)) {
             const QString local = item.localPath();
             const bool exec = !local.isEmpty() && !item.isDir() && QFileInfo(local).isExecutable();
-            Raye::Menu::ItemKind kind = Raye::Menu::kindOf(item.mimetype(), item.isDir(), item.name(), exec);
+            Slate::Menu::ItemKind kind = Slate::Menu::kindOf(item.mimetype(), item.isDir(), item.name(), exec);
             // A ZIP saved without its extension is still an archive: the
             // content says so (an Office file is not: it has its own type).
-            if (kind == Raye::Menu::ItemKind::File && m_selectedItems.count() == 1 && !local.isEmpty()
+            if (kind == Slate::Menu::ItemKind::File && m_selectedItems.count() == 1 && !local.isEmpty()
                 && item.mimetype() == QLatin1String("application/octet-stream")
-                && !Raye::Archive::detectFormat(local).isEmpty()) {
-                kind = Raye::Menu::ItemKind::Archive;
+                && !Slate::Archive::detectFormat(local).isEmpty()) {
+                kind = Slate::Menu::ItemKind::Archive;
             }
             selection.items.append(kind);
         }
@@ -630,7 +630,7 @@ Raye::Menu::Selection DolphinContextMenu::rayeSelection()
             selection.networkShare = url.scheme() == QLatin1String("smb") && !url.host().isEmpty()
                 && url.path().split(QLatin1Char('/'), Qt::SkipEmptyParts).size() <= 1;
             const QString local = m_fileInfo.localPath();
-            selection.networkDrive = !local.isEmpty() && !Raye::NetDrives::mappingAt(local).mountPoint.isEmpty();
+            selection.networkDrive = !local.isEmpty() && !Slate::NetDrives::mappingAt(local).mountPoint.isEmpty();
         }
     }
 
@@ -645,7 +645,7 @@ Raye::Menu::Selection DolphinContextMenu::rayeSelection()
     return selection;
 }
 
-QAction *DolphinContextMenu::rayeWindowAction(const QString &id)
+QAction *DolphinContextMenu::slateWindowAction(const QString &id)
 {
     const KActionCollection *collection = m_mainWindow->actionCollection();
     auto named = [collection](const QString &name) {
@@ -663,7 +663,7 @@ QAction *DolphinContextMenu::rayeWindowAction(const QString &id)
     }
     if (id == QLatin1String("paste")) {
         // Into the folder itself; a right-clicked folder is pasted into by
-        // pasteIntoFolder() (rayeTrigger).
+        // pasteIntoFolder() (slateTrigger).
         return background ? named(KStandardAction::name(KStandardAction::Paste)) : nullptr;
     }
     if (id == QLatin1String("delete")) {
@@ -672,7 +672,7 @@ QAction *DolphinContextMenu::rayeWindowAction(const QString &id)
         }
         const KFileItemListProperties &props = selectedItemsProperties();
         // To the Recycle Bin when it can go there; Shift+Delete still asks
-        // to delete for good (the Raye delete dialog).
+        // to delete for good (the Slate delete dialog).
         if (props.isLocal() && props.supportsMoving()) {
             return named(KStandardAction::name(KStandardAction::MoveToTrash));
         }
@@ -699,16 +699,16 @@ QAction *DolphinContextMenu::rayeWindowAction(const QString &id)
     return nullptr;
 }
 
-bool DolphinContextMenu::rayeAvailable(const QString &id)
+bool DolphinContextMenu::slateAvailable(const QString &id)
 {
     if (id == QLatin1String("rotate_left")) {
-        return Raye::Menu::canRotate(false);
+        return Slate::Menu::canRotate(false);
     }
     if (id == QLatin1String("rotate_right")) {
-        return Raye::Menu::canRotate(true);
+        return Slate::Menu::canRotate(true);
     }
     if (id == QLatin1String("open_terminal") || id == QLatin1String("undo") || id == QLatin1String("refresh") || id == QLatin1String("properties")) {
-        return rayeWindowAction(id) != nullptr;
+        return slateWindowAction(id) != nullptr;
     }
     if (id == QLatin1String("open_new_window")) {
         // Several folders open as tabs; one window per folder is not offered.
@@ -720,44 +720,44 @@ bool DolphinContextMenu::rayeAvailable(const QString &id)
     return true;
 }
 
-QString DolphinContextMenu::rayeText(const QString &id)
+QString DolphinContextMenu::slateText(const QString &id)
 {
     if (m_selectedItems.count() != 1) {
         return QString();
     }
     const QUrl url = m_fileInfo.url();
-    if (id == QLatin1String("pin_quick_access") && Raye::Pages::isPinnedToQuickAccess(url)) {
-        return Raye::Menu::CompactMenu::defaultText(QStringLiteral("unpin_quick_access"));
+    if (id == QLatin1String("pin_quick_access") && Slate::Pages::isPinnedToQuickAccess(url)) {
+        return Slate::Menu::CompactMenu::defaultText(QStringLiteral("unpin_quick_access"));
     }
-    if (id == QLatin1String("favorite") && Raye::Pages::isFavorite(url)) {
-        return Raye::Menu::CompactMenu::defaultText(QStringLiteral("unfavorite"));
+    if (id == QLatin1String("favorite") && Slate::Pages::isFavorite(url)) {
+        return Slate::Menu::CompactMenu::defaultText(QStringLiteral("unfavorite"));
     }
     if (id == QLatin1String("extract_to") && url.isLocalFile()) {
-        const QString folder = QFileInfo(Raye::Archive::ExtractAllModel::defaultDestination(url.toLocalFile())).fileName();
-        return i18ndc("raye-files", "@action:inmenu %1 is a folder name", "Extract to “%1/”", folder);
+        const QString folder = QFileInfo(Slate::Archive::ExtractAllModel::defaultDestination(url.toLocalFile())).fileName();
+        return i18ndc("slate-files", "@action:inmenu %1 is a folder name", "Extract to “%1/”", folder);
     }
     return QString();
 }
 
-QMenu *DolphinContextMenu::rayeSubmenu(const QString &id, QMenu *parent)
+QMenu *DolphinContextMenu::slateSubmenu(const QString &id, QMenu *parent)
 {
     const KActionCollection *collection = m_mainWindow->actionCollection();
-    const Raye::Menu::ActionLookup lookup = [collection](const QString &name) {
+    const Slate::Menu::ActionLookup lookup = [collection](const QString &name) {
         return collection->action(name);
     };
     if (id == QLatin1String("view")) {
-        return Raye::Menu::viewMenu(parent, lookup);
+        return Slate::Menu::viewMenu(parent, lookup);
     }
     if (id == QLatin1String("sort")) {
-        return Raye::Menu::sortMenu(parent, lookup);
+        return Slate::Menu::sortMenu(parent, lookup);
     }
     if (id == QLatin1String("group")) {
-        return Raye::Menu::groupMenu(parent, lookup);
+        return Slate::Menu::groupMenu(parent, lookup);
     }
     if (id == QLatin1String("new")) {
         KNewFileMenu *newFileMenu = m_mainWindow->newFileMenu();
         newFileMenu->checkUpToDate();
-        newFileMenu->setWorkingDirectory(Raye::Jobs::AdminAccess::newItemFolder(m_baseUrl));
+        newFileMenu->setWorkingDirectory(Slate::Jobs::AdminAccess::newItemFolder(m_baseUrl));
         if (!newFileMenu->menu() || newFileMenu->menu()->isEmpty()) {
             return nullptr;
         }
@@ -769,13 +769,13 @@ QMenu *DolphinContextMenu::rayeSubmenu(const QString &id, QMenu *parent)
         const QString mime = selectedItemsProperties().mimeType();
         const QList<QUrl> urls = selectedUrls();
         QPointer<DolphinMainWindow> window = m_mainWindow;
-        return Raye::Menu::openWithMenu(parent, urls, mime, [window, urls, mime]() {
+        return Slate::Menu::openWithMenu(parent, urls, mime, [window, urls, mime]() {
             if (!window) {
                 return;
             }
             // openWithDialog() hands the dialog over for the caller to put on
             // the screen, the way configureTrash() does with the settings one.
-            Raye::Ui::CardDialog *dialog = Raye::OpenWith::openWithDialog(window, urls, mime, [urls](const KService::Ptr &service, bool) {
+            Slate::Ui::CardDialog *dialog = Slate::OpenWith::openWithDialog(window, urls, mime, [urls](const KService::Ptr &service, bool) {
                 if (service) {
                     auto *job = new KIO::ApplicationLauncherJob(service);
                     job->setUrls(urls);
@@ -841,7 +841,7 @@ void DolphinContextMenu::openFullMenu()
     });
 }
 
-void DolphinContextMenu::rayeTrigger(const QString &id)
+void DolphinContextMenu::slateTrigger(const QString &id)
 {
     const QList<QUrl> urls = selectedUrls();
     const QUrl single = m_selectedItems.count() == 1 ? m_fileInfo.url() : QUrl();
@@ -851,15 +851,15 @@ void DolphinContextMenu::rayeTrigger(const QString &id)
         openSelection();
     } else if (id == QLatin1String("map_drive")) {
         QPointer<DolphinMainWindow> main(m_mainWindow);
-        Raye::NetDrives::showMapDriveDialog(m_fileInfo.targetUrl(), window, [main](const QUrl &drive) {
+        Slate::NetDrives::showMapDriveDialog(m_fileInfo.targetUrl(), window, [main](const QUrl &drive) {
             if (main) {
                 main->changeUrl(drive);
             }
         });
     } else if (id == QLatin1String("disconnect_drive")) {
         QPointer<QWidget> guard(window);
-        Raye::NetDrives::disconnectDrive(m_fileInfo.localPath(), m_mainWindow, [guard](Raye::NetDrives::Failure failure, const QString &text) {
-            if (failure != Raye::NetDrives::Failure::None && guard) {
+        Slate::NetDrives::disconnectDrive(m_fileInfo.localPath(), m_mainWindow, [guard](Slate::NetDrives::Failure failure, const QString &text) {
+            if (failure != Slate::NetDrives::Failure::None && guard) {
                 KMessageBox::error(guard, text);
             }
         });
@@ -870,25 +870,25 @@ void DolphinContextMenu::rayeTrigger(const QString &id)
         for (const KFileItem &item : std::as_const(m_selectedItems)) {
             mimeTypes.append(item.mimetype());
         }
-        Raye::Menu::shareAt(shownAt(), urls, mimeTypes);
+        Slate::Menu::shareAt(shownAt(), urls, mimeTypes);
     } else if (id == QLatin1String("open_file_location")) {
         const QUrl target = m_fileInfo.targetUrl();
         m_mainWindow->changeUrl(KIO::upUrl(target));
         m_mainWindow->activeViewContainer()->view()->markUrlsAsSelected({target});
         m_mainWindow->activeViewContainer()->view()->markUrlAsCurrent(target);
     } else if (id == QLatin1String("pin_quick_access") && !single.isEmpty()) {
-        if (Raye::Pages::isPinnedToQuickAccess(single)) {
-            Raye::Pages::unpinFromQuickAccess(single);
+        if (Slate::Pages::isPinnedToQuickAccess(single)) {
+            Slate::Pages::unpinFromQuickAccess(single);
         } else {
-            Raye::Pages::pinToQuickAccess(single);
+            Slate::Pages::pinToQuickAccess(single);
         }
     } else if (id == QLatin1String("favorite")) {
-        const bool remove = !single.isEmpty() && Raye::Pages::isFavorite(single);
+        const bool remove = !single.isEmpty() && Slate::Pages::isFavorite(single);
         for (const QUrl &url : urls) {
             if (remove) {
-                Raye::Pages::removeFromFavorites(url);
+                Slate::Pages::removeFromFavorites(url);
             } else {
-                Raye::Pages::addToFavorites(url);
+                Slate::Pages::addToFavorites(url);
             }
         }
     } else if (id.startsWith(QLatin1String("compress_"))) {
@@ -902,14 +902,14 @@ void DolphinContextMenu::rayeTrigger(const QString &id)
             return;
         }
         if (id == QLatin1String("compress_options")) {
-            Raye::Archive::Wizards::compressWithOptions(window, paths);
+            Slate::Archive::Wizards::compressWithOptions(window, paths);
             return;
         }
-        const Raye::Archive::Format format = id == QLatin1String("compress_7z") ? Raye::Archive::Format::SevenZip
-            : id == QLatin1String("compress_tar")                              ? Raye::Archive::Format::Tar
-                                                                                : Raye::Archive::Format::Zip;
+        const Slate::Archive::Format format = id == QLatin1String("compress_7z") ? Slate::Archive::Format::SevenZip
+            : id == QLatin1String("compress_tar")                              ? Slate::Archive::Format::Tar
+                                                                                : Slate::Archive::Format::Zip;
         QPointer<DolphinMainWindow> mainWindow = m_mainWindow;
-        Raye::Archive::Wizards::compressNow(window, paths, format, [mainWindow](const QString &created) {
+        Slate::Archive::Wizards::compressNow(window, paths, format, [mainWindow](const QString &created) {
             // The new archive is selected, ready to be renamed.
             if (mainWindow && mainWindow->activeViewContainer()) {
                 const QUrl url = QUrl::fromLocalFile(created);
@@ -918,19 +918,19 @@ void DolphinContextMenu::rayeTrigger(const QString &id)
             }
         });
     } else if (id == QLatin1String("extract_all") && single.isLocalFile()) {
-        Raye::Archive::Wizards::extractAll(window, single.toLocalFile());
+        Slate::Archive::Wizards::extractAll(window, single.toLocalFile());
     } else if (id == QLatin1String("extract_here") && single.isLocalFile()) {
-        Raye::Archive::Wizards::extractHere(window, single.toLocalFile());
+        Slate::Archive::Wizards::extractHere(window, single.toLocalFile());
     } else if (id == QLatin1String("extract_to") && single.isLocalFile()) {
-        Raye::Archive::Wizards::extractToFolder(window, single.toLocalFile());
+        Slate::Archive::Wizards::extractToFolder(window, single.toLocalFile());
     } else if (id == QLatin1String("set_background") && !single.isEmpty()) {
-        Raye::Menu::setAsDesktopBackground(single);
+        Slate::Menu::setAsDesktopBackground(single);
     } else if (id == QLatin1String("rotate_left") || id == QLatin1String("rotate_right")) {
-        Raye::Menu::rotate(single, id == QLatin1String("rotate_right"));
+        Slate::Menu::rotate(single, id == QLatin1String("rotate_right"));
     } else if (id == QLatin1String("copy_path")) {
-        Raye::Menu::copyAsPath(urls);
+        Slate::Menu::copyAsPath(urls);
     } else if (id == QLatin1String("create_shortcut")) {
-        Raye::Menu::createShortcuts(urls, window);
+        Slate::Menu::createShortcuts(urls, window);
     } else if (id == QLatin1String("restore")) {
         KIO::RestoreJob *job = KIO::restoreFromTrash(urls);
         KJobWidgets::setWindow(job, m_mainWindow);
@@ -952,11 +952,11 @@ void DolphinContextMenu::addCompactActions()
         addAction(standIn);
     }
 
-    const Raye::Menu::Selection selection = rayeSelection();
+    const Slate::Menu::Selection selection = slateSelection();
     if (!selection.background) {
         m_fileItemActions->setItemListProperties(selectedItemsProperties());
     }
-    if (selection.place == Raye::Menu::Place::RecycleBin && selection.background) {
+    if (selection.place == Slate::Menu::Place::RecycleBin && selection.background) {
         // Empty Recycle Bin follows the bin.
         connect(&Trash::instance(), &Trash::emptinessChanged, this, [this](bool isEmpty) {
             if (QAction *empty = item(QStringLiteral("empty_bin"))) {
@@ -965,21 +965,21 @@ void DolphinContextMenu::addCompactActions()
         });
     }
 
-    Raye::Menu::CompactMenu::Hooks hooks;
+    Slate::Menu::CompactMenu::Hooks hooks;
     hooks.action = [this](const QString &id) {
-        return rayeWindowAction(id);
+        return slateWindowAction(id);
     };
     hooks.trigger = [this](const QString &id) {
-        rayeTrigger(id);
+        slateTrigger(id);
     };
     hooks.submenu = [this](const QString &id, QMenu *parent) {
-        return rayeSubmenu(id, parent);
+        return slateSubmenu(id, parent);
     };
     hooks.available = [this](const QString &id) {
-        return rayeAvailable(id);
+        return slateAvailable(id);
     };
     hooks.text = [this](const QString &id) {
-        return rayeText(id);
+        return slateText(id);
     };
     hooks.enabled = [](const QString &id) {
         if (id == QLatin1String("empty_bin")) {
@@ -987,7 +987,7 @@ void DolphinContextMenu::addCompactActions()
         }
         return true;
     };
-    build(Raye::Menu::plan(selection), hooks);
+    build(Slate::Menu::plan(selection), hooks);
 }
 
 #include "moc_dolphincontextmenu.cpp"

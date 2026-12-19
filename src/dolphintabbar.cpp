@@ -33,16 +33,16 @@ protected:
 };
 
 DolphinTabBar::DolphinTabBar(QWidget *parent)
-    : Raye::Title::TabBar(parent)
+    : Slate::Title::TabBar(parent)
     , m_autoActivationIndex(-1)
 {
     setAcceptDrops(true);
     setSelectionBehaviorOnRemove(QTabBar::SelectPreviousTab);
-    // Raye: movable tabs and close buttons come from Raye::Title::TabBar.
+    // Slate: movable tabs and close buttons come from Slate::Title::TabBar.
     // Duplicate tab opens the same folder in a new tab; Move tab to new
     // window is Dolphin's detach.
-    connect(this, &Raye::Title::TabBar::duplicateTabRequested, this, &DolphinTabBar::openNewActivatedTab);
-    connect(this, &Raye::Title::TabBar::moveTabToNewWindowRequested, this, &DolphinTabBar::tabDetachRequested);
+    connect(this, &Slate::Title::TabBar::duplicateTabRequested, this, &DolphinTabBar::openNewActivatedTab);
+    connect(this, &Slate::Title::TabBar::moveTabToNewWindowRequested, this, &DolphinTabBar::tabDetachRequested);
 
     setFocusPolicy(Qt::NoFocus);
     installEventFilter(new PreventFocusWhileHidden(this));
@@ -61,7 +61,7 @@ void DolphinTabBar::dragEnterEvent(QDragEnterEvent *event)
     if (mimeData->hasUrls()) {
         event->acceptProposedAction();
         updateAutoActivationTimer(index);
-        setDropTargetIndex(index); // Raye: light the tab under the drop
+        setDropTargetIndex(index); // Slate: light the tab under the drop
     }
 
     QTabBar::dragEnterEvent(event);
@@ -70,7 +70,7 @@ void DolphinTabBar::dragEnterEvent(QDragEnterEvent *event)
 void DolphinTabBar::dragLeaveEvent(QDragLeaveEvent *event)
 {
     updateAutoActivationTimer(-1);
-    setDropTargetIndex(-1); // Raye
+    setDropTargetIndex(-1); // Slate
 
     QTabBar::dragLeaveEvent(event);
 }
@@ -83,7 +83,7 @@ void DolphinTabBar::dragMoveEvent(QDragMoveEvent *event)
     if (mimeData->hasUrls()) {
         Q_EMIT tabDragMoveEvent(index, event);
         updateAutoActivationTimer(index);
-        setDropTargetIndex(index); // Raye
+        setDropTargetIndex(index); // Slate
     }
 
     QTabBar::dragMoveEvent(event);
@@ -93,7 +93,7 @@ void DolphinTabBar::dropEvent(QDropEvent *event)
 {
     // Disable the auto activation timer
     updateAutoActivationTimer(-1);
-    setDropTargetIndex(-1); // Raye
+    setDropTargetIndex(-1); // Slate
 
     const QMimeData *mimeData = event->mimeData();
     const int index = tabAt(event->position().toPoint());

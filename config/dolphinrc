@@ -1,6 +1,6 @@
 # Files: system defaults (explorer spec 3.18). Installed as
 # /etc/xdg/dolphinrc; an account's own ~/.config/dolphinrc wins over it.
-# Raye Settings and Files write the [Raye] keys per user, never this file.
+# Slate Settings and Files write the [Slate] keys per user, never this file.
 
 [General]
 # Windows opens Home in a new window, not the tabs of last time.
@@ -13,14 +13,14 @@ ConfirmClosingMultipleTabs=false
 OpenExternallyCalledFolderInNewTab=false
 ShowFullPathInTitlebar=false
 RenameInline=true
-# Item check boxes come from [Raye] ItemCheckBoxes.
+# Item check boxes come from [Slate] ItemCheckBoxes.
 ShowSelectionToggle=false
 # 0 = natural order (file2 before file10).
 SortingChoice=0
 UseTabForSwitchingSplitView=false
 
 [ContextMenu]
-# The Raye menu has its own entries; Dolphin's optional ones stay off.
+# The Slate menu has its own entries; Dolphin's optional ones stay off.
 ShowCopyMoveMenu=false
 ShowAddToPlaces=false
 ShowSortBy=false
@@ -43,7 +43,7 @@ Plugins=appimagethumbnail,audiothumbnail,blenderthumbnail,comicbookthumbnail,cur
 PreviewSize=16
 ExpandableFolders=false
 
-[Raye]
+[Slate]
 # home or thispc: what a new window opens on.
 StartPage=home
 ShowExtensions=false
@@ -56,8 +56,8 @@ ShowRecent=true
 ShowFrequent=true
 ShowFavorites=true
 ShowContinue=true
-# OwnTitleBar: not set = the tabs go in the title row when the Raye
-# decoration hides its own title bar for Files (rayerc exception).
+# OwnTitleBar: not set = the tabs go in the title row when the Slate
+# decoration hides its own title bar for Files (slaterc exception).
 # none, details or preview.
 PreviewPane=none
 NavPaneWidth=240
@@ -67,7 +67,7 @@ PlacesMigrated=false
 # Empty: the account's Pictures folder.
 GalleryFolders=
 # ask, open or none (memory cards: ask, open, import or none; phones: ask,
-# import or none). Raye Settings shows these on the AutoPlay page.
+# import or none). Slate Settings shows these on the AutoPlay page.
 AutoPlayEnabled=true
 AutoPlayRemovable=ask
 AutoPlayMemoryCard=ask

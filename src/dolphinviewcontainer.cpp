@@ -6,12 +6,12 @@
 
 #include "dolphinviewcontainer.h"
 
-#include "raye/locations/locationnames.h"
-#include "raye/pages/host.h"
+#include "slate/locations/locationnames.h"
+#include "slate/pages/host.h"
 
 #include "admin/bar.h"
 #include "admin/workerintegration.h"
-#include "raye/jobs/adminaccess.h"
+#include "slate/jobs/adminaccess.h"
 #include "dolphin_compactmodesettings.h"
 #include "dolphin_contentdisplaysettings.h"
 #include "dolphin_detailsmodesettings.h"
@@ -107,8 +107,8 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
 #if !defined(Q_OS_WIN) && !defined(Q_OS_HAIKU)
     if (getuid() == 0) {
         // We must be logged in as the root user; show a big scary warning
-        // Raye: never "Dolphin" on screen.
-        showMessage(i18nd("raye-files", "Files is running as the administrator. Be careful with what you change."), KMessageWidget::Warning);
+        // Slate: never "Dolphin" on screen.
+        showMessage(i18nd("slate-files", "Files is running as the administrator. Be careful with what you change."), KMessageWidget::Warning);
     }
 #endif
 
@@ -121,8 +121,8 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
     connect(m_filterBar, &FilterBar::focusViewRequest, this, &DolphinViewContainer::requestFocus);
 
     // Initialize the main view
-    // Raye: a tab opened on a page lists the home folder behind it.
-    m_view = new DolphinView(Raye::Pages::PageHost::isPageUrl(url) ? QUrl::fromLocalFile(QDir::homePath()) : url, this);
+    // Slate: a tab opened on a page lists the home folder behind it.
+    m_view = new DolphinView(Slate::Pages::PageHost::isPageUrl(url) ? QUrl::fromLocalFile(QDir::homePath()) : url, this);
     connect(m_view, &DolphinView::urlChanged, m_filterBar, &FilterBar::clearIfUnlocked);
     connect(m_view, &DolphinView::urlChanged, m_messageWidget, &KMessageWidget::hide);
     // m_urlNavigator stays in sync with m_view's location changes and
@@ -202,7 +202,7 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
         }
         updateStatusBarGeometry();
     });
-    // Raye: the window has one status bar of its own; this one stays for its
+    // Slate: the window has one status bar of its own; this one stays for its
     // signals and is never shown.
     m_statusBar->setHidden(true);
 
@@ -219,8 +219,8 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
 
     QApplication::instance()->installEventFilter(this);
 
-    if (Raye::Pages::PageHost::isPageUrl(url)) {
-        rayeShowPage(url);
+    if (Slate::Pages::PageHost::isPageUrl(url)) {
+        slateShowPage(url);
     }
 }
 
@@ -230,7 +230,7 @@ DolphinViewContainer::~DolphinViewContainer()
 
 QUrl DolphinViewContainer::url() const
 {
-    // Raye: Home, Gallery and This PC are pages, not folders.
+    // Slate: Home, Gallery and This PC are pages, not folders.
     if (isShowingPage()) {
         return m_pageHost->url();
     }
@@ -242,19 +242,19 @@ bool DolphinViewContainer::isShowingPage() const
     return m_pageHost && !m_pageHost->isHidden();
 }
 
-Raye::Pages::PageHost *DolphinViewContainer::pageHost() const
+Slate::Pages::PageHost *DolphinViewContainer::pageHost() const
 {
     return m_pageHost;
 }
 
-void DolphinViewContainer::rayeShowPage(const QUrl &url)
+void DolphinViewContainer::slateShowPage(const QUrl &url)
 {
     if (!m_pageHost) {
-        m_pageHost = new Raye::Pages::PageHost(this);
+        m_pageHost = new Slate::Pages::PageHost(this);
         m_topLayout->addWidget(m_pageHost, positionFor.view, 0);
-        connect(m_pageHost, &Raye::Pages::PageHost::openUrlRequested, this, [this](const QUrl &target) {
+        connect(m_pageHost, &Slate::Pages::PageHost::openUrlRequested, this, [this](const QUrl &target) {
             const bool folder = target.isLocalFile() ? QFileInfo(target.toLocalFile()).isDir() : target.path().endsWith(QLatin1Char('/'));
-            if (folder || Raye::Pages::PageHost::isPageUrl(target)) {
+            if (folder || Slate::Pages::PageHost::isPageUrl(target)) {
                 setUrl(target);
             } else {
                 auto *job = new KIO::OpenUrlJob(target);
@@ -263,7 +263,7 @@ void DolphinViewContainer::rayeShowPage(const QUrl &url)
                 job->start();
             }
         });
-        connect(m_pageHost, &Raye::Pages::PageHost::openLocationRequested, this, [this](const QUrl &folder, const QUrl &item) {
+        connect(m_pageHost, &Slate::Pages::PageHost::openLocationRequested, this, [this](const QUrl &folder, const QUrl &item) {
             setUrl(folder);
             m_view->markUrlsAsSelected({item});
             m_view->markUrlAsCurrent(item);
@@ -282,7 +282,7 @@ void DolphinViewContainer::rayeShowPage(const QUrl &url)
     }
 }
 
-void DolphinViewContainer::rayeHidePage()
+void DolphinViewContainer::slateHidePage()
 {
     if (isShowingPage()) {
         m_pageHost->hide();
@@ -656,10 +656,10 @@ QString DolphinViewContainer::captionWindowTitle() const
 
 QString DolphinViewContainer::caption() const
 {
-    // Raye: the name Windows gives the place ("Downloads", "This PC",
+    // Slate: the name Windows gives the place ("Downloads", "This PC",
     // "Recycle Bin"), except for search results.
     if (!(isSearchBarVisible() && m_searchBar->isSearchConfigured())) {
-        const QString name = Raye::Locations::LocationNames().displayName(url());
+        const QString name = Slate::Locations::LocationNames().displayName(url());
         if (!name.isEmpty()) {
             return name;
         }
@@ -832,24 +832,24 @@ void DolphinViewContainer::slotItemActivated(const KFileItem &item)
 
     const QUrl &url = DolphinView::openItemAsFolderUrl(item, GeneralSettings::browseThroughArchives());
 
-    // Raye: a local file or folder the user can't open is offered again
+    // Slate: a local file or folder the user can't open is offered again
     // through kio-admin, which asks for the admin password.
-    if (item.isLocalFile() && Raye::Jobs::AdminAccess::available()) {
+    if (item.isLocalFile() && Slate::Jobs::AdminAccess::available()) {
         const QFileInfo info(item.localPath());
         const bool folder = !url.isEmpty() && item.isDir();
         if (info.exists() && (!info.isReadable() || (folder && !info.isExecutable()))) {
             QPointer<DolphinViewContainer> self(this);
             const KFileItem target = item;
             const QUrl folderUrl = url;
-            Raye::Jobs::AdminAccess::ask(this, Raye::Jobs::AdminAccess::openQuestion(folder), [self, target, folder, folderUrl](Raye::Jobs::AdminAccess::Answer answer) {
-                if (!self || answer != Raye::Jobs::AdminAccess::Answer::Continue) {
+            Slate::Jobs::AdminAccess::ask(this, Slate::Jobs::AdminAccess::openQuestion(folder), [self, target, folder, folderUrl](Slate::Jobs::AdminAccess::Answer answer) {
+                if (!self || answer != Slate::Jobs::AdminAccess::Answer::Continue) {
                     return;
                 }
                 if (folder) {
-                    self->setUrl(Raye::Jobs::AdminAccess::toAdmin(folderUrl));
+                    self->setUrl(Slate::Jobs::AdminAccess::toAdmin(folderUrl));
                     return;
                 }
-                auto *job = new KIO::OpenUrlJob(Raye::Jobs::AdminAccess::toAdmin(target.url()), target.mimetype());
+                auto *job = new KIO::OpenUrlJob(Slate::Jobs::AdminAccess::toAdmin(target.url()), target.mimetype());
                 job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoWarningHandlingEnabled, self));
                 connect(job, &KIO::OpenUrlJob::finished, self, &DolphinViewContainer::slotOpenUrlFinished);
                 job->start();
@@ -979,13 +979,13 @@ void DolphinViewContainer::slotUrlNavigatorLocationChanged(const QUrl &url)
         m_urlNavigatorConnected->slotReturnPressed();
     }
 
-    // Raye: raye:home and its kind are shown by the page host.
-    if (Raye::Pages::PageHost::isPageUrl(url)) {
-        rayeShowPage(url);
+    // Slate: slate:home and its kind are shown by the page host.
+    if (Slate::Pages::PageHost::isPageUrl(url)) {
+        slateShowPage(url);
         return;
     }
     const bool leftPage = isShowingPage();
-    rayeHidePage();
+    slateHidePage();
     if (leftPage && m_view->url() == url) {
         Q_EMIT m_view->urlChanged(url);
         Q_EMIT captionChanged();
@@ -1011,9 +1011,9 @@ void DolphinViewContainer::slotUrlNavigatorLocationChanged(const QUrl &url)
         }
     } else if (KProtocolManager::isSourceProtocol(url)) {
         if (url.scheme().startsWith(QLatin1String("http"))) {
-            showMessage(i18ndc("raye-files", "@info:status", "Web pages open in your browser."), KMessageWidget::Information);
+            showMessage(i18ndc("slate-files", "@info:status", "Web pages open in your browser."), KMessageWidget::Information);
         } else {
-            showMessage(i18ndc("raye-files", "@info:status", "Files can't show this location, so it opened in its own app."), KMessageWidget::Information);
+            showMessage(i18ndc("slate-files", "@info:status", "Files can't show this location, so it opened in its own app."), KMessageWidget::Information);
         }
 
         QDesktopServices::openUrl(url);
@@ -1124,15 +1124,15 @@ void DolphinViewContainer::slotErrorMessageFromView(const QString &message, cons
                 actAsAdminAction->trigger();
             });
         }
-        // Raye: ask the Windows way first; Cancel leaves Dolphin's message.
+        // Slate: ask the Windows way first; Cancel leaves Dolphin's message.
         QPointer<DolphinViewContainer> self(this);
         const QUrl folder = m_view->url();
-        Raye::Jobs::AdminAccess::ask(this, Raye::Jobs::AdminAccess::openQuestion(true), [self, folder](Raye::Jobs::AdminAccess::Answer answer) {
+        Slate::Jobs::AdminAccess::ask(this, Slate::Jobs::AdminAccess::openQuestion(true), [self, folder](Slate::Jobs::AdminAccess::Answer answer) {
             if (!self) {
                 return;
             }
-            if (answer == Raye::Jobs::AdminAccess::Answer::Continue && self->url() == folder) {
-                self->setUrl(Raye::Jobs::AdminAccess::toAdmin(folder));
+            if (answer == Slate::Jobs::AdminAccess::Answer::Continue && self->url() == folder) {
+                self->setUrl(Slate::Jobs::AdminAccess::toAdmin(folder));
             } else {
                 self->showMessage(i18nc("@info", "Authorization required to enter this folder."), KMessageWidget::Error, {self->m_authorizeToEnterFolderAction});
             }

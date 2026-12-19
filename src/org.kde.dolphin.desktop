@@ -1,4 +1,4 @@
-# Raye: Files. The id, Exec, the D-Bus name and Meta+E stay Dolphin's so the
+# Slate: Files. The id, Exec, the D-Bus name and Meta+E stay Dolphin's so the
 # taskbar, folder defaults and "Show in folder" keep working. Only English
 # and French are kept; other languages fall back to English.
 [Desktop Entry]

@@ -7,10 +7,10 @@
 #ifndef DOLPHIN_TAB_BAR_H
 #define DOLPHIN_TAB_BAR_H
 
-// Raye: the tabs are drawn, sized and menued by the Raye title row.
+// Slate: the tabs are drawn, sized and menued by the Slate title row.
 #include "titlebar/tabbar.h"
 
-class DolphinTabBar : public Raye::Title::TabBar
+class DolphinTabBar : public Slate::Title::TabBar
 {
     Q_OBJECT
 
@@ -22,7 +22,7 @@ Q_SIGNALS:
     void tabDragMoveEvent(int index, QDragMoveEvent *event);
     void tabDropEvent(int index, QDropEvent *event);
     void tabDetachRequested(int index);
-    // Raye: kept for the tab widget; renaming tabs is not offered.
+    // Slate: kept for the tab widget; renaming tabs is not offered.
     void tabRenamed(int index, const QString &label);
 
 protected:
@@ -30,7 +30,7 @@ protected:
     void dragLeaveEvent(QDragLeaveEvent *event) override;
     void dragMoveEvent(QDragMoveEvent *event) override;
     void dropEvent(QDropEvent *event) override;
-    // Raye: middle click, double click and the tab menu are Raye::Title::TabBar's.
+    // Slate: middle click, double click and the tab menu are Slate::Title::TabBar's.
 
 private Q_SLOTS:
     void slotAutoActivationTimeout();

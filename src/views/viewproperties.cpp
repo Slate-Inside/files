@@ -10,7 +10,7 @@
 #include "dolphin_directoryviewpropertysettings.h"
 #include "dolphin_generalsettings.h"
 #include "dolphindebug.h"
-#include "viewdefaults/viewdefaults.h" // Raye
+#include "viewdefaults/viewdefaults.h" // Slate
 
 #include <QCryptographicHash>
 #include <QTemporaryFile>
@@ -20,8 +20,8 @@
 
 namespace
 {
-// Raye: ViewMode values from here on are Windows modes (setRayeViewMode).
-const int RayeModeBase = 100;
+// Slate: ViewMode values from here on are Windows modes (setSlateViewMode).
+const int SlateModeBase = 100;
 
 const int AdditionalInfoViewPropertiesVersion = 1;
 const int NameRolePropertiesVersion = 2;
@@ -219,21 +219,21 @@ ViewProperties::ViewProperties(const QUrl &url)
         }
     }
 
-    // Raye: what Windows shows in a folder nobody set: Details, Medium icons
+    // Slate: what Windows shows in a folder nobody set: Details, Medium icons
     // in Pictures and Videos, Downloads grouped by date (explorer spec 3.6).
     // With one set of properties for every folder (the default) the places
     // that differ keep their look. Not saved: it stays a default.
     if (!useSearchView && !useTrashView && !useRecentDocumentsView && !url.isEmpty()) {
-        const Raye::ViewDefaults::Defaults defaults = Raye::ViewDefaults::forUrl(url);
+        const Slate::ViewDefaults::Defaults defaults = Slate::ViewDefaults::forUrl(url);
         const bool modeUnset = !m_node->config()->group(QStringLiteral("Dolphin")).hasKey("ViewMode");
-        const bool placeDiffers = defaults.mode != Raye::ViewDefaults::Mode::Details || !defaults.groupRole.isEmpty();
+        const bool placeDiffers = defaults.mode != Slate::ViewDefaults::Mode::Details || !defaults.groupRole.isEmpty();
         if (modeUnset || (useGlobalViewProps && placeDiffers)) {
             // Details is written as the plain layout: a folder later set to
             // Details by hand then matches it and leaves no file behind.
-            if (defaults.mode == Raye::ViewDefaults::Mode::Details) {
+            if (defaults.mode == Slate::ViewDefaults::Mode::Details) {
                 m_node->setViewMode(DolphinView::DetailsView);
             } else {
-                m_node->setViewMode(RayeModeBase + int(defaults.mode));
+                m_node->setViewMode(SlateModeBase + int(defaults.mode));
             }
             if (!defaults.groupRole.isEmpty()) {
                 m_node->setGroupedSorting(true);
@@ -283,7 +283,7 @@ ViewProperties::~ViewProperties()
 
 void ViewProperties::setViewMode(DolphinView::Mode mode)
 {
-    // Raye: a Windows mode on the same layout is kept as it is.
+    // Slate: a Windows mode on the same layout is kept as it is.
     if (viewMode() != mode) {
         m_node->setViewMode(mode);
         update();
@@ -293,27 +293,27 @@ void ViewProperties::setViewMode(DolphinView::Mode mode)
 DolphinView::Mode ViewProperties::viewMode() const
 {
     const int stored = m_node->viewMode();
-    if (stored >= RayeModeBase && stored < RayeModeBase + Raye::ViewDefaults::ModeCount) {
-        return static_cast<DolphinView::Mode>(Raye::ViewDefaults::spec(Raye::ViewDefaults::Mode(stored - RayeModeBase)).layout);
+    if (stored >= SlateModeBase && stored < SlateModeBase + Slate::ViewDefaults::ModeCount) {
+        return static_cast<DolphinView::Mode>(Slate::ViewDefaults::spec(Slate::ViewDefaults::Mode(stored - SlateModeBase)).layout);
     }
     const int mode = qBound(0, stored, 2);
     return static_cast<DolphinView::Mode>(mode);
 }
 
-void ViewProperties::setRayeViewMode(int mode)
+void ViewProperties::setSlateViewMode(int mode)
 {
-    mode = qBound(0, mode, Raye::ViewDefaults::ModeCount - 1);
-    if (m_node->viewMode() != RayeModeBase + mode) {
-        m_node->setViewMode(RayeModeBase + mode);
+    mode = qBound(0, mode, Slate::ViewDefaults::ModeCount - 1);
+    if (m_node->viewMode() != SlateModeBase + mode) {
+        m_node->setViewMode(SlateModeBase + mode);
         update();
     }
 }
 
-int ViewProperties::rayeViewMode() const
+int ViewProperties::slateViewMode() const
 {
     const int stored = m_node->viewMode();
-    if (stored >= RayeModeBase && stored < RayeModeBase + Raye::ViewDefaults::ModeCount) {
-        return stored - RayeModeBase;
+    if (stored >= SlateModeBase && stored < SlateModeBase + Slate::ViewDefaults::ModeCount) {
+        return stored - SlateModeBase;
     }
     // A plain layout (an older .directory): the view picks the nearest mode.
     return -1;
@@ -500,7 +500,7 @@ QList<QByteArray> ViewProperties::visibleRoles() const
     const bool useDefaultValues = roles.count() == 1 // "text"
         && (viewMode() == DolphinView::DetailsView) && !visibleRoles.contains(CustomizedDetailsString);
     if (useDefaultValues) {
-        // Raye: Windows' columns, in its order: Name, Date modified, Type, Size.
+        // Slate: Windows' columns, in its order: Name, Date modified, Type, Size.
         roles.append("modificationtime");
         roles.append("type");
         roles.append("size");
@@ -685,7 +685,7 @@ QString ViewProperties::viewModePrefix() const
 {
     QString prefix;
 
-    // Raye: by layout, so a Windows mode reads the roles of its layout.
+    // Slate: by layout, so a Windows mode reads the roles of its layout.
     switch (viewMode()) {
     case DolphinView::IconsView:
         prefix = QStringLiteral("Icons_");

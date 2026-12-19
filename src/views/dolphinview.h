@@ -41,8 +41,8 @@ class QHelpEvent;
 class QProxyStyle;
 class QRegularExpression;
 
-// Raye: Windows' view modes (src/raye/viewdefaults).
-namespace Raye::ViewDefaults
+// Slate: Windows' view modes (src/slate/viewdefaults).
+namespace Slate::ViewDefaults
 {
 enum class Mode;
 }
@@ -118,12 +118,12 @@ public:
     Mode viewMode() const;
 
     /**
-     * Raye: one of Windows' eight view modes (Extra large icons to Content,
+     * Slate: one of Windows' eight view modes (Extra large icons to Content,
      * explorer spec 3.6), with its layout, icon size and row height. Stored
      * for the folder like the view mode. Ctrl+wheel steps through them.
      */
-    void setRayeViewMode(Raye::ViewDefaults::Mode mode);
-    Raye::ViewDefaults::Mode rayeViewMode() const;
+    void setSlateViewMode(Slate::ViewDefaults::Mode mode);
+    Slate::ViewDefaults::Mode slateViewMode() const;
 
     /**
      * Enables or disables a mode for quick and easy selection of items.
@@ -507,8 +507,8 @@ Q_SIGNALS:
      */
     void activated();
 
-    /** Raye: the Windows view mode changed (a Raye::ViewDefaults::Mode). */
-    void rayeViewModeChanged(int mode);
+    /** Slate: the Windows view mode changed (a Slate::ViewDefaults::Mode). */
+    void slateViewModeChanged(int mode);
 
     /** Is emitted if the URL of the view has been changed to \a url. */
     void urlChanged(const QUrl &url);
@@ -1019,10 +1019,10 @@ private:
     // resolution scroll wheels)
     int m_controlWheelAccumulatedDelta;
 
-    // Raye: the Windows view mode shown (a Raye::ViewDefaults::Mode), and
+    // Slate: the Windows view mode shown (a Slate::ViewDefaults::Mode), and
     // the sizes it gives the item view.
-    int m_rayeMode = 5;
-    void applyRayeMode();
+    int m_slateMode = 5;
+    void applySlateMode();
 
     QList<QUrl> m_selectedUrls; // Used for making the view to remember selections after F5 and file operations
     bool m_clearSelectionBeforeSelectingNewItems;

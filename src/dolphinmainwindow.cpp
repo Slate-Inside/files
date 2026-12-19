@@ -8,7 +8,7 @@
 
 #include "dolphinmainwindow.h"
 
-#include "raye/pages/host.h"
+#include "slate/pages/host.h"
 
 #include "admin/workerintegration.h"
 #include "dolphin_generalsettings.h"
@@ -23,7 +23,7 @@
 #include "dolphintabpage.h"
 #include "dolphinurlnavigatorscontroller.h"
 #include "dolphinviewcontainer.h"
-#include "raye/jobs/adminaccess.h"
+#include "slate/jobs/adminaccess.h"
 #include "global.h"
 #include "middleclickactioneventfilter.h"
 #include "panels/folders/folderspanel.h"
@@ -184,7 +184,7 @@ DolphinMainWindow::DolphinMainWindow()
 
     m_actionTextHelper = new SelectionMode::ActionTextHelper(this);
     setupActions();
-    rayeAddActions();
+    slateAddActions();
 
     m_actionHandler = new DolphinViewActionHandler(actionCollection(), m_actionTextHelper, this);
     connect(m_actionHandler, &DolphinViewActionHandler::actionBeingHandled, this, &DolphinMainWindow::clearStatusBar);
@@ -268,9 +268,9 @@ DolphinMainWindow::DolphinMainWindow()
     });
     connect(GeneralSettings::self(), &GeneralSettings::splitViewChanged, this, &DolphinMainWindow::slotSplitViewChanged);
 
-    // Raye: title row, address row, command bar, navigation pane, status bar.
-    rayeApplyShortcuts();
-    rayeSetupWindow();
+    // Slate: title row, address row, command bar, navigation pane, status bar.
+    slateApplyShortcuts();
+    slateSetupWindow();
 }
 
 DolphinMainWindow::~DolphinMainWindow()
@@ -396,14 +396,14 @@ void DolphinMainWindow::pasteIntoFolder()
 
 void DolphinMainWindow::changeUrl(const QUrl &url)
 {
-    // Raye: Home and the other pages are not listed by KIO.
-    if (Raye::Pages::PageHost::isPageUrl(url)) {
+    // Slate: Home and the other pages are not listed by KIO.
+    if (Slate::Pages::PageHost::isPageUrl(url)) {
         m_activeViewContainer->setUrl(url);
         updateFileAndEditActions();
         updatePasteAction();
         updateViewActions();
         updateGoActions();
-        Q_EMIT urlChanged(Raye::Pages::PageHost::folderFor(url));
+        Q_EMIT urlChanged(Slate::Pages::PageHost::folderFor(url));
         return;
     }
     if (!KProtocolManager::supportsListing(url)) {
@@ -839,7 +839,7 @@ void DolphinMainWindow::readProperties(const KConfigGroup &group)
 void DolphinMainWindow::updateNewMenu()
 {
     m_newFileMenu->checkUpToDate();
-    m_newFileMenu->setWorkingDirectory(Raye::Jobs::AdminAccess::newItemFolder(activeViewContainer()->url()));
+    m_newFileMenu->setWorkingDirectory(Slate::Jobs::AdminAccess::newItemFolder(activeViewContainer()->url()));
 }
 
 void DolphinMainWindow::createDirectory()
@@ -856,14 +856,14 @@ void DolphinMainWindow::createDirectory()
             }
         }
 
-        // Raye: a local folder the user can't write to is made through
+        // Slate: a local folder the user can't write to is made through
         // kio-admin once he agrees (adminaccess.h).
-        if (targetDirectory.isLocalFile() && !QFileInfo(targetDirectory.toLocalFile()).isWritable() && Raye::Jobs::AdminAccess::available()) {
+        if (targetDirectory.isLocalFile() && !QFileInfo(targetDirectory.toLocalFile()).isWritable() && Slate::Jobs::AdminAccess::available()) {
             QPointer<DolphinMainWindow> self(this);
-            Raye::Jobs::AdminAccess::Operation op{Raye::Jobs::AdminAccess::Kind::NewFolder, {}, targetDirectory};
-            Raye::Jobs::AdminAccess::ask(this, Raye::Jobs::AdminAccess::redoQuestion(op, true, false), [self, targetDirectory](Raye::Jobs::AdminAccess::Answer answer) {
-                if (self && answer == Raye::Jobs::AdminAccess::Answer::Continue && !self->m_newFileMenu->isCreateDirectoryRunning()) {
-                    self->m_newFileMenu->setWorkingDirectory(Raye::Jobs::AdminAccess::toAdmin(targetDirectory));
+            Slate::Jobs::AdminAccess::Operation op{Slate::Jobs::AdminAccess::Kind::NewFolder, {}, targetDirectory};
+            Slate::Jobs::AdminAccess::ask(this, Slate::Jobs::AdminAccess::redoQuestion(op, true, false), [self, targetDirectory](Slate::Jobs::AdminAccess::Answer answer) {
+                if (self && answer == Slate::Jobs::AdminAccess::Answer::Continue && !self->m_newFileMenu->isCreateDirectoryRunning()) {
+                    self->m_newFileMenu->setWorkingDirectory(Slate::Jobs::AdminAccess::toAdmin(targetDirectory));
                     self->m_newFileMenu->createDirectory();
                 }
             });
@@ -886,7 +886,7 @@ void DolphinMainWindow::createFile()
             }
         }
 
-        m_newFileMenu->setWorkingDirectory(Raye::Jobs::AdminAccess::newItemFolder(targetDirectory));
+        m_newFileMenu->setWorkingDirectory(Slate::Jobs::AdminAccess::newItemFolder(targetDirectory));
         m_newFileMenu->createFile();
     }
 }
@@ -1742,7 +1742,7 @@ void DolphinMainWindow::activeViewChanged(DolphinViewContainer *viewContainer)
     connect(m_diskSpaceUsageMenu, &DiskSpaceUsageMenu::showInstallationProgress, viewContainer, &DolphinViewContainer::showProgress);
 
     const QUrl url = viewContainer->url();
-    Q_EMIT urlChanged(Raye::Pages::PageHost::folderFor(url));
+    Q_EMIT urlChanged(Slate::Pages::PageHost::folderFor(url));
     Q_EMIT selectionChanged(m_activeViewContainer->view()->selectedItems());
 }
 
@@ -2667,8 +2667,8 @@ void DolphinMainWindow::updateFileAndEditActions()
         }
 
         const bool enableMoveToTrash = capabilitiesSource.isLocal() && capabilitiesSource.supportsMoving();
-        // Raye: rename and delete in a folder that needs admin ask for it.
-        const bool asAdmin = capabilitiesSource.isLocal() && Raye::Jobs::AdminAccess::available();
+        // Slate: rename and delete in a folder that needs admin ask for it.
+        const bool asAdmin = capabilitiesSource.isLocal() && Slate::Jobs::AdminAccess::available();
 
         renameAction->setEnabled(capabilitiesSource.supportsMoving() || asAdmin);
         m_disabledActionNotifier->setDisabledReason(renameAction, i18nc("@info", "Cannot rename: You do not have permission to rename items in this folder."));

@@ -26,8 +26,8 @@ class Query;
 
 class DolphinQueryTest;
 
-// Raye
-namespace Raye::Search
+// Slate
+namespace Slate::Search
 {
 struct Options;
 }
@@ -302,12 +302,12 @@ private:
  */
 void setTestMode();
 
-// Raye: the URL for a search started from the Raye search box: the words,
+// Slate: the URL for a search started from the Slate search box: the words,
 // file contents or not, the kind and the first day of "Date modified" go
 // into a DolphinQuery for the folder and its sub-folders, so Baloo searches
 // where the folder is indexed and filenamesearch everywhere else, as
 // Dolphin itself does. Empty when the folder is not valid.
-QUrl urlForRayeSearch(const Raye::Search::Options &options, const QUrl &folder);
+QUrl urlForSlateSearch(const Slate::Search::Options &options, const QUrl &folder);
 }
 
 #endif //DOLPHINQUERY_H

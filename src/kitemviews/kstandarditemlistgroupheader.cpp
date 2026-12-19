@@ -8,7 +8,7 @@
 
 #include "kstandarditemlistgroupheader.h"
 
-#include "ui/tokens.h" // Raye
+#include "ui/tokens.h" // Slate
 
 #include <KRatingPainter>
 #include <QPainter>
@@ -34,10 +34,10 @@ void KStandardItemListGroupHeader::paint(QPainter *painter, const QStyleOptionGr
         KItemListGroupHeader::paint(painter, option, widget);
         return;
     }
-    // Raye: Windows' group headers: the name in Body strong, then a divider
+    // Slate: Windows' group headers: the name in Body strong, then a divider
     // running to the right edge at the middle of the text (explorer spec 3.6).
-    const Raye::Ui::TokenSet &tokens = Raye::Ui::Tokens::current();
-    const QFont font = Raye::Ui::textFont(Raye::Ui::TextStyle::BodyStrong);
+    const Slate::Ui::TokenSet &tokens = Slate::Ui::Tokens::current();
+    const QFont font = Slate::Ui::textFont(Slate::Ui::TextStyle::BodyStrong);
     const QFontMetricsF metrics(font);
     const qreal margin = qMax(2, styleOption().horizontalMargin) + qMax(1, styleOption().padding) + 4;
     const qreal maxWidth = size().width() - 2 * margin;
@@ -47,10 +47,10 @@ void KStandardItemListGroupHeader::paint(QPainter *painter, const QStyleOptionGr
 
     painter->save();
     painter->setFont(font);
-    painter->setPen(tokens.color(Raye::Ui::TokenSet::textPrimary));
+    painter->setPen(tokens.color(Slate::Ui::TokenSet::textPrimary));
     painter->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, text);
     const qreal y = qRound(size().height() / 2.0) + 0.5;
-    painter->setPen(QPen(tokens.color(Raye::Ui::TokenSet::strokeDivider), 1));
+    painter->setPen(QPen(tokens.color(Slate::Ui::TokenSet::strokeDivider), 1));
     if (layoutDirection() == Qt::LeftToRight) {
         if (textRect.right() + 12 < size().width() - margin) {
             painter->drawLine(QPointF(textRect.right() + 12, y), QPointF(size().width() - margin, y));

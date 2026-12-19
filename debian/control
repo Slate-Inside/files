@@ -1,7 +1,7 @@
-Source: raye-files
+Source: slate-files
 Section: kde
 Priority: optional
-Maintainer: techoraye <190692880+techoraye@users.noreply.github.com>
+Maintainer: SlateOS Team <bonjour@slateos.invalid>
 Build-Depends: cmake (>= 3.16~),
                dbus-daemon <!nocheck>,
                debhelper-compat (= 13),
@@ -10,7 +10,7 @@ Build-Depends: cmake (>= 3.16~),
                extra-cmake-modules (>= 6.9.0~),
                gettext,
                kio-extras <!nocheck>,
-               libraye-archive-dev (>= 0.3~beta1),
+               libslate-archive-dev (>= 0.3~beta1),
                libbaloowidgets-dev (>= 4:25.12.3~),
                libdolphinvcs-dev (>= 4:25.12.3~),
                libkf6baloo-dev (>= 6.9.0~),
@@ -53,10 +53,10 @@ Build-Depends: cmake (>= 3.16~),
                qt6-multimedia-dev (>= 6.4.0~),
                qt6-wayland-dev,
 Standards-Version: 4.7.3
-Homepage: https://github.com/techoraye
+Homepage: https://github.com/Slate-Inside
 Rules-Requires-Root: no
 
-Package: raye-files
+Package: slate-files
 Architecture: any
 Depends: baloo6,
          pkexec,
@@ -80,11 +80,11 @@ Conflicts: dolphin,
            dolphin-data,
 Replaces: dolphin,
           dolphin-data,
-Description: Files, the Raye file explorer
+Description: Files, the Slate file explorer
  Files is where you keep your documents, pictures, downloads and drives.
  It opens on Home, with the folders you use most and the files you had
  open last, and it shows your drives and network places the way the rest
- of Raye does.
+ of Slate does.
  .
  Tabs across the top, an address bar you can type a path into, a command
  bar with the actions that fit what you picked, a details pane and a

@@ -8,7 +8,7 @@
 
 #include "kitemlistview.h"
 
-#include "ui/tokens.h" // Raye
+#include "ui/tokens.h" // Slate
 
 #ifndef QT_NO_ACCESSIBILITY
 #include "accessibility/kitemlistcontaineraccessible.h"
@@ -696,7 +696,7 @@ void KItemListView::setHeaderVisible(bool visible)
     if (visible && !m_headerWidget->isVisible()) {
         QStyleOptionHeader option;
         QSize headerSize = style()->sizeFromContents(QStyle::CT_HeaderSection, &option, QSize());
-        // Raye: the column header is 32 high, as in Windows (explorer spec 3.6).
+        // Slate: the column header is 32 high, as in Windows (explorer spec 3.6).
         headerSize.setHeight(qMax(headerSize.height(), 32));
 
         m_headerWidget->setPos(0, 0);
@@ -886,7 +886,7 @@ void KItemListView::reapplyItemSize()
 
 void KItemListView::setItemSize(const QSizeF &requested)
 {
-    // Raye: the view's own rules (row heights, cell widths) apply on top.
+    // Slate: the view's own rules (row heights, cell widths) apply on top.
     m_requestedItemSize = requested;
     const QSizeF size = adjustedItemSize(requested);
     const QSizeF previousSize = m_itemSize;
@@ -2373,9 +2373,9 @@ QHash<QByteArray, qreal> KItemListView::preferredColumnWidths(const KItemRangeLi
 
     // Calculate the minimum width for each column that is required
     // to show the headline unclipped.
-    // Raye: measured the way the Raye header draws its labels (Body, 12 px
+    // Slate: measured the way the Slate header draws its labels (Body, 12 px
     // before and 8 after), so "Date modified" is never cut.
-    const QFontMetricsF fontMetrics(Raye::Ui::textFont(Raye::Ui::TextStyle::Body));
+    const QFontMetricsF fontMetrics(Slate::Ui::textFont(Slate::Ui::TextStyle::Body));
     for (const QByteArray &visibleRole : std::as_const(m_visibleRoles)) {
         const QString headerText = m_model->roleDescription(visibleRole);
         const qreal headerWidth = std::ceil(fontMetrics.horizontalAdvance(headerText)) + 12 + 8 + 2;

@@ -1,0 +1,25 @@
+{
+    "KDE-KIO-Protocols": {
+        "slatearchive": {
+            "Class": ":local",
+            "Icon": "package-x-generic",
+            "deleting": true,
+            "input": "none",
+            "listing": [
+                "Name",
+                "Type",
+                "Size",
+                "Date",
+                "Access",
+                "Link"
+            ],
+            "makedir": true,
+            "maxInstances": 4,
+            "output": "filesystem",
+            "protocol": "slatearchive",
+            "reading": true,
+            "source": true,
+            "writing": true
+        }
+    }
+}

@@ -1,4 +1,4 @@
-Upstream source of Raye Files
+Upstream source of Slate Files
 =============================
 
 Project   Dolphin
@@ -12,9 +12,9 @@ Signature dolphin-25.12.3.tar.xz.sig, good signature from
 Imported  2026-10-30, whole tree, no file removed.
 Licence   GPL-2.0-or-later, see COPYING. Credits stay in the About box.
 
-The tree is frozen on 25.12.3 for this release of Raye. Moving to a newer
+The tree is frozen on 25.12.3 for this release of Slate. Moving to a newer
 Dolphin means a merge: every file we touched is listed, with the reason,
-in raye-changes/FX-<n>.txt (one file per work package). Read those first,
+in slate-changes/FX-<n>.txt (one file per work package). Read those first,
 replay them on the new tree, then run the tests.
 
 
@@ -48,4 +48,4 @@ Qt private API
 
 Like Dolphin, Files uses Qt private headers (qt6-base-private-dev), so the
 package depends on qt6-base-private-abi of the Qt it was built with. Every
-Qt update in the archive needs a rebuild of raye-files.
+Qt update in the archive needs a rebuild of slate-files.

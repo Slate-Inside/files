@@ -50,8 +50,8 @@ void KStandardItemListWidgetInformant::calculateItemSizeHints(QVector<std::pair<
         break;
 
     case KStandardItemListView::CompactLayout:
-        // Raye: Small icons lay the compact items out in rows of equal cells.
-        if (static_cast<const KStandardItemListView *>(view)->rayeFlowRows()) {
+        // Slate: Small icons lay the compact items out in rows of equal cells.
+        if (static_cast<const KStandardItemListView *>(view)->slateFlowRows()) {
             logicalHeightHints.fill(std::make_pair(view->itemSize().height(), false));
             logicalWidthHint = view->itemSize().width();
             break;
@@ -106,7 +106,7 @@ qreal KStandardItemListWidgetInformant::preferredRoleColumnWidth(const QByteArra
 
 QString KStandardItemListWidgetInformant::itemText(int index, const KItemListView *view) const
 {
-    // Raye: the name as shown (a known extension may be hidden).
+    // Slate: the name as shown (a known extension may be hidden).
     const QHash<QByteArray, QVariant> values = view->model()->data(index);
     return values.value("displayText", values.value("text")).toString();
 }
@@ -133,7 +133,7 @@ QString KStandardItemListWidgetInformant::roleText(const QByteArray &role, const
             return i18ncp("@accessible rating", "%1 star", "%1 stars", rating / 2);
         }
     }
-    // Raye: the name as shown (a known extension may be hidden); the
+    // Slate: the name as shown (a known extension may be hidden); the
     // editor and the model keep the whole name under "text".
     if (role == "text") {
         return values.value("displayText", values.value("text")).toString();
@@ -1318,7 +1318,7 @@ void KStandardItemListWidget::updateIconsLayoutTextCache()
     // Initialize properties for the "text" role. It will be used as anchor
     // for initializing the position of the other roles.
     TextInfo *nameTextInfo = m_textInfo.value("text");
-    // Raye: the name as shown (a known extension may be hidden).
+    // Slate: the name as shown (a known extension may be hidden).
     const QString nameText = KStringHandler::preProcessWrap(escapeString(values.value("displayText", values.value("text")).toString()));
     nameTextInfo->staticText.setText(nameText);
 

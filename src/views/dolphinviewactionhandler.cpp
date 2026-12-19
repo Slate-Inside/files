@@ -25,7 +25,7 @@
 #include <KNewFileMenu>
 #include <KPropertiesDialog>
 
-#include "raye/properties/propertiesdialog.h"
+#include "slate/properties/propertiesdialog.h"
 #include <KProtocolManager>
 
 #include <QActionGroup>
@@ -814,12 +814,12 @@ void DolphinViewActionHandler::slotDuplicate()
 
 void DolphinViewActionHandler::slotProperties()
 {
-    // Raye: the Raye card for local items, KDE's dialog for the rest.
+    // Slate: the Slate card for local items, KDE's dialog for the rest.
     QList<QUrl> urls = m_currentView->selectedItems().urlList();
     if (urls.isEmpty()) {
         urls << m_currentView->url();
     }
-    Raye::Properties::showProperties(urls, m_currentView);
+    Slate::Properties::showProperties(urls, m_currentView);
 }
 
 void DolphinViewActionHandler::slotCopyPath()

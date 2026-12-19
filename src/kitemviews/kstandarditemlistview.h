@@ -39,15 +39,15 @@ public:
     void setItemLayout(ItemLayout layout);
     ItemLayout itemLayout() const;
 
-    // Raye: Windows' sizes (explorer spec 3.6). rowHeight is the least height
+    // Slate: Windows' sizes (explorer spec 3.6). rowHeight is the least height
     // of a row in the details and compact layouts (0: as the text needs);
     // cellWidth fixes the width of an item outside the details layout (0:
     // as the layout decides); flowRows lays the compact layout out in rows
     // instead of columns (Small icons rather than List).
-    void setRayeMetrics(int rowHeight, int cellWidth, bool flowRows);
-    int rayeRowHeight() const;
-    int rayeCellWidth() const;
-    bool rayeFlowRows() const;
+    void setSlateMetrics(int rowHeight, int cellWidth, bool flowRows);
+    int slateRowHeight() const;
+    int slateCellWidth() const;
+    bool slateFlowRows() const;
 
 protected:
     KItemListWidgetCreatorBase *defaultWidgetCreator() const override;
@@ -70,9 +70,9 @@ private:
 
 private:
     ItemLayout m_itemLayout;
-    int m_rayeRowHeight = 0;
-    int m_rayeCellWidth = 0;
-    bool m_rayeFlowRows = false;
+    int m_slateRowHeight = 0;
+    int m_slateCellWidth = 0;
+    bool m_slateFlowRows = false;
 };
 
 #endif

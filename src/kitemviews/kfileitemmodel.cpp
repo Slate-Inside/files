@@ -32,7 +32,7 @@
 #include <QWidget>
 #include <klazylocalizedstring.h>
 
-// Raye: Windows type names, hidden extensions and date groups (explorer spec 3.6).
+// Slate: Windows type names, hidden extensions and date groups (explorer spec 3.6).
 #include "typenames/filenames.h"
 #include "typenames/typenames.h"
 #include "viewdefaults/viewdefaults.h"
@@ -43,20 +43,20 @@ Q_GLOBAL_STATIC(QRecursiveMutex, s_collatorMutex)
 
 namespace
 {
-// Raye: column names as Windows writes them; the rest keep Dolphin's words.
-QString rayeRoleName(const QByteArray &role, const KLazyLocalizedString &dolphinName)
+// Slate: column names as Windows writes them; the rest keep Dolphin's words.
+QString slateRoleName(const QByteArray &role, const KLazyLocalizedString &dolphinName)
 {
     if (role == "modificationtime") {
-        return i18ndc("raye-files", "@label column", "Date modified");
+        return i18ndc("slate-files", "@label column", "Date modified");
     }
     if (role == "creationtime") {
-        return i18ndc("raye-files", "@label column", "Date created");
+        return i18ndc("slate-files", "@label column", "Date created");
     }
     if (role == "accesstime") {
-        return i18ndc("raye-files", "@label column", "Date accessed");
+        return i18ndc("slate-files", "@label column", "Date accessed");
     }
     if (role == "path") {
-        return i18ndc("raye-files", "@label column", "Location");
+        return i18ndc("slate-files", "@label column", "Location");
     }
     return dolphinName.toString();
 }
@@ -117,9 +117,9 @@ KFileItemModel::KFileItemModel(QObject *parent)
     m_roles.insert("isLink");
     m_roles.insert("isHidden");
 
-    // Raye: known extensions follow [Raye] ShowExtensions, live.
-    m_rayeShowExtensions = Raye::ViewDefaults::Settings::instance()->showExtensions();
-    connect(Raye::ViewDefaults::Settings::instance(), &Raye::ViewDefaults::Settings::showExtensionsChanged, this, &KFileItemModel::rayeSetShowExtensions);
+    // Slate: known extensions follow [Slate] ShowExtensions, live.
+    m_slateShowExtensions = Slate::ViewDefaults::Settings::instance()->showExtensions();
+    connect(Slate::ViewDefaults::Settings::instance(), &Slate::ViewDefaults::Settings::showExtensionsChanged, this, &KFileItemModel::slateSetShowExtensions);
 
     // For slow KIO-slaves like used for searching it makes sense to show results periodically even
     // before the completed() or canceled() signal has been emitted.
@@ -248,9 +248,9 @@ bool KFileItemModel::setData(int index, const QHash<QByteArray, QVariant> &value
             currentValues["url"] = url;
         }
 
-        // Raye: the shown name follows the new name at once.
+        // Slate: the shown name follows the new name at once.
         const QString name = currentValues["text"].toString();
-        const QString shown = Raye::FileNames::displayName(name, m_itemData[index]->item.isDir(), m_rayeShowExtensions);
+        const QString shown = Slate::FileNames::displayName(name, m_itemData[index]->item.isDir(), m_slateShowExtensions);
         if (shown != name) {
             currentValues[sharedValue("displayText")] = shown;
         } else {
@@ -439,7 +439,7 @@ QString KFileItemModel::roleDescription(const QByteArray &role) const
             if (map[i].roleTranslation.isEmpty()) {
                 continue;
             }
-            description.insert(map[i].role, rayeRoleName(map[i].role, map[i].roleTranslation));
+            description.insert(map[i].role, slateRoleName(map[i].role, map[i].roleTranslation));
         }
     }
 
@@ -969,7 +969,7 @@ QList<KFileItemModel::RoleInfo> KFileItemModel::rolesInformation()
             if (map[i].roleType != NoRole) {
                 RoleInfo info;
                 info.role = map[i].role;
-                info.translation = rayeRoleName(map[i].role, map[i].roleTranslation);
+                info.translation = slateRoleName(map[i].role, map[i].roleTranslation);
                 if (!map[i].groupTranslation.isEmpty()) {
                     info.group = map[i].groupTranslation.toString();
                 } else {
@@ -1940,9 +1940,9 @@ QHash<QByteArray, QVariant> KFileItemModel::retrieveData(const KFileItem &item, 
 
     if (m_requestRole[NameRole]) {
         data.insert(sharedValue("text"), item.text());
-        // Raye: the name as the views write it, a known extension hidden.
+        // Slate: the name as the views write it, a known extension hidden.
         // Only stored when it differs, so most items cost nothing.
-        const QString shown = Raye::FileNames::displayName(item.text(), isDir, m_rayeShowExtensions);
+        const QString shown = Slate::FileNames::displayName(item.text(), isDir, m_slateShowExtensions);
         if (shown.size() != item.text().size()) {
             data.insert(sharedValue("displayText"), shown);
         }
@@ -2053,11 +2053,11 @@ QHash<QByteArray, QVariant> KFileItemModel::retrieveData(const KFileItem &item, 
         data.insert(sharedValue("iconName"), iconName);
 
         if (m_requestRole[TypeRole]) {
-            // Raye: "Text document", "PNG file", like Windows.
-            data.insert(sharedValue("type"), isDir ? Raye::TypeNames::name(QStringLiteral("inode/directory")) : Raye::TypeNames::name(item.mimetype(), item.mimeComment()));
+            // Slate: "Text document", "PNG file", like Windows.
+            data.insert(sharedValue("type"), isDir ? Slate::TypeNames::name(QStringLiteral("inode/directory")) : Slate::TypeNames::name(item.mimetype(), item.mimeComment()));
         }
     } else if (m_requestRole[TypeRole] && isDir) {
-        data.insert(sharedValue("type"), Raye::TypeNames::name(QStringLiteral("inode/directory")));
+        data.insert(sharedValue("type"), Slate::TypeNames::name(QStringLiteral("inode/directory")));
     }
 
     return data;
@@ -2489,8 +2489,8 @@ QList<QPair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<Q
         }
         previousFileDate = fileDate;
 
-        // Raye: Windows' groups ("Today", "Last week", "Earlier this year").
-        const QString newGroupValue = Raye::ViewDefaults::dateGroupName(fileDate, currentDate);
+        // Slate: Windows' groups ("Today", "Last week", "Earlier this year").
+        const QString newGroupValue = Slate::ViewDefaults::dateGroupName(fileDate, currentDate);
 
         if (newGroupValue != groupValue) {
             groupValue = newGroupValue;
@@ -2795,12 +2795,12 @@ void KFileItemModel::slotListerError(KIO::Job *job)
     }
 }
 
-void KFileItemModel::rayeSetShowExtensions(bool show)
+void KFileItemModel::slateSetShowExtensions(bool show)
 {
-    if (show == m_rayeShowExtensions) {
+    if (show == m_slateShowExtensions) {
         return;
     }
-    m_rayeShowExtensions = show;
+    m_slateShowExtensions = show;
     const int n = count();
     if (n == 0) {
         return;
@@ -2808,7 +2808,7 @@ void KFileItemModel::rayeSetShowExtensions(bool show)
     const QByteArray role = sharedValue("displayText");
     for (ItemData *data : std::as_const(m_itemData)) {
         const QString name = data->values.value("text").toString();
-        const QString shown = Raye::FileNames::displayName(name, data->item.isDir(), show);
+        const QString shown = Slate::FileNames::displayName(name, data->item.isDir(), show);
         if (shown != name) {
             data->values.insert(role, shown);
         } else {

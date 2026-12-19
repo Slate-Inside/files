@@ -362,10 +362,10 @@ Q_SIGNALS:
 protected:
     QVariant itemChange(GraphicsItemChange change, const QVariant &value) override;
     void setItemSize(const QSizeF &size);
-    // Raye: the size really used for a requested item size (Windows row
+    // Slate: the size really used for a requested item size (Windows row
     // heights and cell widths, explorer spec 3.6). The default keeps it.
     virtual QSizeF adjustedItemSize(const QSizeF &requested) const;
-    // Raye: runs the last requested size through adjustedItemSize() again.
+    // Slate: runs the last requested size through adjustedItemSize() again.
     void reapplyItemSize();
     void setStyleOption(const KItemListStyleOption &option);
 
@@ -740,7 +740,7 @@ private:
     LayoutAnimationHint m_endTransactionAnimationHint;
 
     QSizeF m_itemSize;
-    QSizeF m_requestedItemSize; // Raye: before adjustedItemSize()
+    QSizeF m_requestedItemSize; // Slate: before adjustedItemSize()
     KItemListController *m_controller;
     KItemModelBase *m_model;
     QList<QByteArray> m_visibleRoles;
