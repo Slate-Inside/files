@@ -13,12 +13,12 @@ export CTEST_NO_TESTS_ACTION = error
 %:
 	dh $@
 
-# BUILD_TESTING stays on: the Slate tests run at build time (see below).
+# BUILD_TESTING stays on (off for nocheck): the Slate tests run at build time (see below).
 # The KDE handbook is not built: Slate has its own handbook, and the KDE one
 # would clash with dolphin-doc.
 override_dh_auto_configure:
 	dh_auto_configure -Skf6 -- \
-		-DBUILD_TESTING=ON \
+		-DBUILD_TESTING=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON) \
 		-DCMAKE_DISABLE_FIND_PACKAGE_KF6DocTools=ON
 
 # One binary package, but still a staging tree: slate-files.install decides
