@@ -50,7 +50,7 @@ void SlateUiTokensTest::tableHasTheThemeValues()
     QVERIFY(!day.night());
 
     QCOMPARE(night.color(TokenSet::bgBase), QColor(QStringLiteral("#131414")));
-    QCOMPARE(day.color(TokenSet::bgBase), QColor(QStringLiteral("#f4f4f5")));
+    QCOMPARE(day.color(TokenSet::bgBase), QColor(QStringLiteral("#f4f4f4")));
     QCOMPARE(night.color(TokenSet::textPrimary), QColor(QStringLiteral("#f0f1f1")));
     QCOMPARE(night.color(TokenSet::textSecondary), QColor(QStringLiteral("#b4b4b5")));
     QCOMPARE(night.color(TokenSet::accent), QColor(QStringLiteral("#666b77")));

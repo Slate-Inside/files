@@ -808,8 +808,10 @@ class Reachable(unittest.TestCase):
 
     def test_the_package_build_runs_the_tests(self):
         rules = (ROOT / "debian" / "rules").read_text(encoding="utf-8")
-        self.assertIn(
-            "BUILD_TESTING=ON", rules,
+        # ON, or OFF only for a nocheck build (a quick test image)
+        self.assertTrue(
+            "BUILD_TESTING=ON" in rules
+            or "BUILD_TESTING=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON)" in rules,
             "debian/rules no longer configures with BUILD_TESTING=ON: the "
             "if(BUILD_TESTING) block of CMakeLists.txt registers nothing")
         self.assertIn(

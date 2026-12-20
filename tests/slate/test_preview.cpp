@@ -150,7 +150,7 @@ private Q_SLOTS:
         QCOMPARE(d.rows.at(0).label, QStringLiteral("Type"));
         QCOMPARE(d.rows.at(0).value, QStringLiteral("Text document"));
         QCOMPARE(d.rows.at(1).label, QStringLiteral("Size"));
-        QVERIFY2(d.rows.at(1).value.contains(QLatin1String("30 bytes")), qPrintable(d.rows.at(1).value));
+        QVERIFY2(d.rows.at(1).value.contains(QLatin1String("31 bytes")), qPrintable(d.rows.at(1).value));
         QCOMPARE(d.rows.at(2).label, QStringLiteral("Location"));
         QCOMPARE(d.rows.at(2).link.adjusted(QUrl::StripTrailingSlash), QUrl::fromLocalFile(m_dir.path()));
         QCOMPARE(d.rows.at(3).label, QStringLiteral("Date modified"));

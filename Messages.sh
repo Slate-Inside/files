@@ -21,7 +21,7 @@ if [ -z "${XGETTEXT:-}" ]; then
         -kkxi18n:1 -kkxi18nc:1c,2 -kkxi18np:1,2 -kkxi18ncp:1c,2,3 \
         -kI18N_NOOP:1 -kI18NC_NOOP:1c,2 \
         -kqsTr:1 -kqsTranslate:2 -kqsTrId:1 \
-        --copyright-holder="SlateOS contributors" --package-name=slate-files \
+        --copyright-holder=SlateOS --package-name=slate-files \
         --msgid-bugs-address=https://github.com/Slate-Inside"
 fi
 EXTRACTRC=${EXTRACTRC:-extractrc}
@@ -67,7 +67,7 @@ if [ -s "$work/upstream.list" ]; then
     # shellcheck disable=SC2046
     xgettext --from-code=UTF-8 -C -ci18n -k \
         -ki18nd:2 -ki18ndc:2c,3 -ki18ndp:2,3 -ki18ndcp:2c,3,4 \
-        --copyright-holder="SlateOS contributors" --package-name=slate-files \
+        --copyright-holder=SlateOS --package-name=slate-files \
         --msgid-bugs-address=https://github.com/Slate-Inside \
         -f "$work/upstream.list" -o "$work/upstream.pot"
 fi
