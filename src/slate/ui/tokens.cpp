@@ -53,7 +53,7 @@ const AccentShades s_dayViolet = {QColor(0x666b77), QColor(0x5b5f6a), QColor(0x5
 
 // The surface the accent rule measures against: bg.base of each mode.
 const QColor s_nightBase(0x131414);
-const QColor s_dayBase(0xf4f4f5);
+const QColor s_dayBase(0xf4f4f4);
 // The scheme files of Slate 0.2, until the theme package replaces them.
 const QColor s_oldNightBase(0x101112);
 const QColor s_oldDayBase(0xf4f4f5);

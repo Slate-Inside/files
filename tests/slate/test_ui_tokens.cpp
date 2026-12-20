@@ -169,7 +169,8 @@ void SlateUiTokensTest::unthemedPaletteIsSlateNight()
 
 void SlateUiTokensTest::deriveAccent_data()
 {
-    // Expected values from org.slate.ui Tokens.deriveAccent().
+    // Expected values from org.slate.ui Tokens.deriveAccent() (theme:
+    // tokens/generate.py derive_accent on slate-tokens.json).
     QTest::addColumn<QString>("accent");
     QTest::addColumn<bool>("night");
     QTest::addColumn<QString>("hover");
@@ -178,16 +179,16 @@ void SlateUiTokensTest::deriveAccent_data()
     QTest::addColumn<QString>("disabled");
     QTest::addColumn<QString>("onAccent");
 
-    QTest::newRow("blue night") << "#3daee9" << true << "#54b8ec" << "#3699cd" << "#3daee9" << "#2b4657" << "#161617";
-    QTest::newRow("blue day") << "#3daee9" << false << "#369acf" << "#2f87b5" << "#226182" << "#bed9e9" << "#161617";
-    QTest::newRow("red night") << "#e5334f" << true << "#d7304a" << "#ca2d46" << "#ef8192" << "#50242d" << "#ffffff";
-    QTest::newRow("red day") << "#e5334f" << false << "#ca2d46" << "#ae273c" << "#ae273c" << "#e2b6be" << "#ffffff";
-    QTest::newRow("gold night") << "#ffd700" << true << "#ffdc1f" << "#e0bd00" << "#ffd700" << "#615724" << "#161617";
-    QTest::newRow("gold day") << "#ffd700" << false << "#e0bd00" << "#c2a300" << "#6b5a00" << "#f3e9b6" << "#161617";
-    QTest::newRow("violet night") << "#666b77" << true << "#707682" << "#595e68" << "#9ea2ab" << "#2E2F33" << "#ffffff";
-    QTest::newRow("violet day") << "#666b77" << false << "#595e68" << "#4d515a" << "#585c66" << "#bec0c6" << "#ffffff";
+    QTest::newRow("blue night") << "#3daee9" << true << "#54b8ec" << "#3699cd" << "#3daee9" << "#2b4756" << "#161617";
+    QTest::newRow("blue day") << "#3daee9" << false << "#369acf" << "#2f87b5" << "#226182" << "#bdd9e7" << "#161617";
+    QTest::newRow("red night") << "#e5334f" << true << "#d7304a" << "#ca2d46" << "#ef8192" << "#50252c" << "#ffffff";
+    QTest::newRow("red day") << "#e5334f" << false << "#ca2d46" << "#ae273c" << "#ae273c" << "#e2b6bd" << "#ffffff";
+    QTest::newRow("gold night") << "#ffd700" << true << "#ffdc1f" << "#e0bd00" << "#ffd700" << "#615722" << "#161617";
+    QTest::newRow("gold day") << "#ffd700" << false << "#e0bd00" << "#c2a300" << "#6b5a00" << "#f3e9b4" << "#161617";
+    QTest::newRow("violet night") << "#666b77" << true << "#717681" << "#5a5e69" << "#9da0a8" << "#313236" << "#ffffff";
+    QTest::newRow("violet day") << "#666b77" << false << "#5a5e69" << "#4e515a" << "#585c66" << "#c3c4c7" << "#ffffff";
     QTest::newRow("grey night") << "#202020" << true << "#3b3b3b" << "#1c1c1c" << "#a1a1a1" << "#181818" << "#ffffff";
-    QTest::newRow("grey day") << "#202020" << false << "#1c1c1c" << "#181818" << "#202020" << "#aaaaab" << "#ffffff";
+    QTest::newRow("grey day") << "#202020" << false << "#1c1c1c" << "#181818" << "#202020" << "#aaaaaa" << "#ffffff";
 }
 
 void SlateUiTokensTest::deriveAccent()
@@ -255,7 +256,7 @@ void SlateUiTokensTest::applicationTokensFollowThePalette()
     QApplication::setPalette(TokenSet::table(false).palette());
     QTRY_VERIFY(!tokens->night());
     QVERIFY(spy.count() >= 1);
-    QCOMPARE(tokens->colors().value(QStringLiteral("bgBase")).value<QColor>(), QColor(QStringLiteral("#f4f4f5")));
+    QCOMPARE(tokens->colors().value(QStringLiteral("bgBase")).value<QColor>(), QColor(QStringLiteral("#f4f4f4")));
 
     QApplication::setPalette(TokenSet::table(true).palette());
     QTRY_VERIFY(tokens->night());
@@ -289,7 +290,7 @@ void SlateUiTokensTest::qmlSeesTheSameTable()
 
     // The binding follows a scheme change.
     QApplication::setPalette(TokenSet::table(false).palette());
-    QTRY_COMPARE(object->property("base").value<QColor>(), QColor(QStringLiteral("#f4f4f5")));
+    QTRY_COMPARE(object->property("base").value<QColor>(), QColor(QStringLiteral("#f4f4f4")));
     QApplication::setPalette(TokenSet::table(true).palette());
 }
 

@@ -190,7 +190,19 @@ void SlateUiHarnessTest::compositeCarriesTheFlyout()
     const QImage shot = composite(window.get());
     const QRect g(flyout->mapToGlobal(QPoint(0, 0)) - window->mapToGlobal(QPoint(0, 0)), flyout->size());
     QVERIFY(QRect(QPoint(), shot.size()).contains(g.center()));
-    QVERIFY(shot.pixel(g.center()) != plain.pixel(g.center()));
+    // Somewhere over the flyout the composite differs from the plain grab
+    // (its blur, tint and edge). Not one fixed pixel: in Slate Night the
+    // tint and the content under the middle can be the very same grey.
+    bool differs = false;
+    for (int y = g.top(); y <= g.bottom() && !differs; ++y) {
+        for (int x = g.left(); x <= g.right(); ++x) {
+            if (shot.pixel(x, y) != plain.pixel(x, y)) {
+                differs = true;
+                break;
+            }
+        }
+    }
+    QVERIFY(differs);
     // The shadow darkens what lies under the flyout's bottom edge.
     const QPoint below(g.center().x(), g.bottom() + 8);
     QVERIFY(qGray(shot.pixel(below)) <= qGray(plain.pixel(below)));
