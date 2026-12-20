@@ -1,7 +1,7 @@
 Source: slate-files
 Section: kde
 Priority: optional
-Maintainer: SlateOS Team <bonjour@slateos.invalid>
+Maintainer: SlateOS Team <bonjour@slateinside.com>
 Build-Depends: cmake (>= 3.16~),
                dbus-daemon <!nocheck>,
                debhelper-compat (= 13),
